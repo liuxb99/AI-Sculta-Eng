@@ -1,0 +1,121 @@
+{
+ "version": 1,
+ "name": "26106-cut",
+ "centerline_dxf": "26106-road-plan.dxf",
+ "dem_csv": "dem-26106-spot.csv",
+ "design_profile_csv": "design-elevations-26106.csv",
+ "crossfall_csv": "crossfall-26106.csv",
+ "section": {
+  "width": 10.854,
+  "lane": 3.25,
+  "shoulder": 0,
+  "thickness": 0.5,
+  "left_edge_m": 5.427,
+  "right_edge_m": 5.427
+ },
+ "layers": {
+  "road": "CL",
+  "bridge": "BRIDGE,橋墩位置,LPD-_橋梁河道,LPD-_*,既有橋墩、橋台,big5:bef4bc5ba6ecb86d",
+  "tunnel": "TUNNEL",
+  "culvert": "94431*,94432*"
+ },
+ "crs": {
+  "epsg": 3826,
+  "unit": "m"
+ },
+ "chainage_start_m": 1000,
+ "station_spacing_m": 5,
+ "pier_spacing_m": 25,
+ "deck_lift_m": 0,
+ "segments": [
+  {
+   "from": 1245,
+   "to": 1470,
+   "type": "bridge"
+  },
+  {
+   "from": 2525,
+   "to": 2625,
+   "type": "bridge"
+  }
+ ],
+ "bridge_piers": {
+  "csv": "dwg-piers-1151116.csv",
+  "thickness_m": 1.2
+ },
+ "condition": "improved",
+ "construction_stage": "stage2",
+ "final_state": true,
+ "structures": {
+  "wall_existing": {
+   "height_m": 3.2,
+   "thickness_m": 0.5,
+   "material": "concrete",
+   "side": "right",
+   "face_offset_m": 6.207,
+   "from_chainage": 1700,
+   "to_chainage": 2100
+  },
+  "slab_cantilever": {
+   "cantilever_width_m": 1.5,
+   "thickness_m": 0.25,
+   "material": "concrete",
+   "side": "right",
+   "from_chainage": 1700,
+   "to_chainage": 2100
+  },
+  "rebar_dowel": {
+   "diameter_mm": 16,
+   "spacing_m": 0.2,
+   "embedment_m": 0.3,
+   "material": "steel",
+   "side": "right",
+   "from_chainage": 1700,
+   "to_chainage": 2100
+  }
+ },
+ "facilities": {
+  "drainage_ditch": {
+   "side": "right",
+   "edge_offset_m": 5.427,
+   "invert_offset_m": 5.817,
+   "depth_m": 0.9,
+   "outer_offset_m": 6.207
+  },
+  "guardrail": {
+   "side": "both",
+   "height_m": 0.81,
+   "inset_m": 0.35
+  }
+ },
+ "include_terrain": false,
+ "terrain_grid": 48,
+ "camera": {
+  "origin_epsg": 3826,
+  "position": [
+   296200.0,
+   2616100.0,
+   700.0
+  ],
+  "target": [
+   294862.0,
+   2617601.0,
+   114.0
+  ],
+  "fov_vertical_deg": 55,
+  "aspect": [
+   16,
+   9
+  ],
+  "up": [
+   0,
+   0,
+   1
+  ]
+ },
+ "exploded": true,
+ "cut_window": {
+  "from": 1850,
+  "to": 1880
+ }
+}

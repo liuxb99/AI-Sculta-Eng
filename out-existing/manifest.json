@@ -1,0 +1,534 @@
+{
+  "schema": "engcontract/v1",
+  "contract_version": "1.1.0",
+  "sculta_job_contract_version": 1,
+  "generated_by": "AI-Sculta sculta 0.1.0",
+  "generated_at": "2026-12-16T06:19:17Z",
+  "units": {
+    "drawing_units": "m",
+    "length": "m",
+    "unit_scale_to_m": 1
+  },
+  "crs": {
+    "epsg": 3826,
+    "name": "TWD97 / TM2 zone 121",
+    "status": "DETECTED_NOT_VERIFIED"
+  },
+  "vertical": {
+    "datum": "TWVD2001",
+    "geoid_offset_m": 0,
+    "geoid_source": "Heights treated as TWVD2001 orthometric H. GLB origin_up=105 = floor(min model z 105.206), derived from DEM spot elevations (source CSV datum unstated; TWVD2001 declared ASSUMED per F §12).",
+    "height_type": "orthometric"
+  },
+  "frame": {
+    "azimuth_deg": 103.99861621300482,
+    "name": "sculta site local frame (EPSG:3826)",
+    "origin_e_m": 294862.11706978246,
+    "origin_epsg": 3826,
+    "origin_h_m": 105,
+    "origin_n_m": 2617600.8223543875
+  },
+  "layers": [
+    {
+      "entity_count": 1,
+      "name": "C-ROAD-ALGN",
+      "role": "alignment",
+      "source_layer": "中心線"
+    },
+    {
+      "entity_count": 102,
+      "material": "asphalt",
+      "name": "C-ROAD-PAVE",
+      "role": "alignment",
+      "source_layer": "97914AC路面"
+    },
+    {
+      "entity_count": 9,
+      "name": "C-ROAD-BRIDGE",
+      "role": "structure",
+      "source_layer": "橋墩位置"
+    },
+    {
+      "entity_count": 21,
+      "name": "C-ROAD-BRIDGE2",
+      "role": "structure",
+      "source_layer": "LPD-_橋梁河道"
+    },
+    {
+      "entity_count": 23,
+      "material": "concrete",
+      "name": "C-ROAD-RETWALL",
+      "role": "structure",
+      "source_layer": "94433擋土牆"
+    },
+    {
+      "entity_count": 55,
+      "name": "C-STRM-STRC",
+      "role": "drainage",
+      "source_layer": "95116a露天溝、渠"
+    },
+    {
+      "entity_count": 9,
+      "name": "C-ROAD-FEAT",
+      "role": "feature",
+      "source_layer": "94438紐澤西護欄"
+    }
+  ],
+  "models": [
+    {
+      "layer": "C-ROAD-PAVE",
+      "material": "asphalt",
+      "name": "road",
+      "origin": {
+        "x": 294862.11706978246,
+        "y": 2617600.8223543875,
+        "z": 105
+      },
+      "origin_crs": 3826,
+      "rotation_euler_deg": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1
+    },
+    {
+      "layer": "C-ROAD-BRIDGE",
+      "material": "concrete",
+      "name": "bridge_deck",
+      "origin": {
+        "x": 294862.11706978246,
+        "y": 2617600.8223543875,
+        "z": 105
+      },
+      "origin_crs": 3826,
+      "rotation_euler_deg": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1
+    },
+    {
+      "layer": "C-ROAD-BRIDGE",
+      "material": "concrete",
+      "name": "piers",
+      "origin": {
+        "x": 294862.11706978246,
+        "y": 2617600.8223543875,
+        "z": 105
+      },
+      "origin_crs": 3826,
+      "rotation_euler_deg": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1
+    },
+    {
+      "layer": "C-ROAD-BRIDGE",
+      "material": "concrete",
+      "name": "abutments",
+      "origin": {
+        "x": 294862.11706978246,
+        "y": 2617600.8223543875,
+        "z": 105
+      },
+      "origin_crs": 3826,
+      "rotation_euler_deg": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1
+    },
+    {
+      "layer": "C-ROAD-BRIDGE",
+      "material": "concrete",
+      "name": "abutments",
+      "origin": {
+        "x": 294862.11706978246,
+        "y": 2617600.8223543875,
+        "z": 105
+      },
+      "origin_crs": 3826,
+      "rotation_euler_deg": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1
+    },
+    {
+      "layer": "C-ROAD-MARK",
+      "material": "other",
+      "name": "lane_markings",
+      "origin": {
+        "x": 294862.11706978246,
+        "y": 2617600.8223543875,
+        "z": 105
+      },
+      "origin_crs": 3826,
+      "rotation_euler_deg": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1
+    },
+    {
+      "layer": "C-ROAD-RETWALL",
+      "material": "concrete",
+      "name": "retaining_wall",
+      "origin": {
+        "x": 294862.11706978246,
+        "y": 2617600.8223543875,
+        "z": 105
+      },
+      "origin_crs": 3826,
+      "rotation_euler_deg": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1
+    },
+    {
+      "layer": "C-STRM-STRC",
+      "material": "concrete",
+      "name": "drainage_ditch",
+      "origin": {
+        "x": 294862.11706978246,
+        "y": 2617600.8223543875,
+        "z": 105
+      },
+      "origin_crs": 3826,
+      "rotation_euler_deg": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1
+    },
+    {
+      "layer": "C-ROAD-FEAT",
+      "material": "concrete",
+      "name": "guardrail",
+      "origin": {
+        "x": 294862.11706978246,
+        "y": 2617600.8223543875,
+        "z": 105
+      },
+      "origin_crs": 3826,
+      "rotation_euler_deg": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1
+    },
+    {
+      "layer": "C-TOPO-PNTS",
+      "material": "soil",
+      "name": "terrain",
+      "origin": {
+        "x": 294862.11706978246,
+        "y": 2617600.8223543875,
+        "z": 105
+      },
+      "origin_crs": 3826,
+      "rotation_euler_deg": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1
+    }
+  ],
+  "terrain": {
+    "fabricated": false,
+    "mode": "scattered",
+    "points": 1927,
+    "source": "/root/workspace/AI-Sculta/testdata/dem-26106-spot.csv"
+  },
+  "bbox_twd97": [
+    293992.23087521916,
+    2617379.0431087753,
+    295732.0032643458,
+    2617822.6016
+  ],
+  "condition": "existing",
+  "construction_stage": "stage1",
+  "structures": {
+    "wall_existing": {
+      "face_offset_m": 6.207,
+      "height_m": 3.2,
+      "material": "concrete",
+      "source": "AI-EngContract/examples/manifest.example.json declared dims (illustrative); 26106 DWG has NO such dimensions (A-road verified 0 hits for 懸臂/植筋) — DESIGN_NEW, not measured",
+      "thickness_m": 0.5
+    }
+  },
+  "camera": {
+    "aspect": [
+      16,
+      9
+    ],
+    "fov_vertical_deg": 55,
+    "origin_crs": 3826,
+    "position": [
+      296200,
+      2616100,
+      700
+    ],
+    "target": [
+      294862,
+      2617601,
+      114
+    ],
+    "up": [
+      0,
+      0,
+      1
+    ]
+  },
+  "tool": "AI-Sculta sculta",
+  "tool_version": "0.1.0",
+  "name": "26106-existing",
+  "section": {
+    "Width": 10.854,
+    "Lane": 3.25,
+    "Shoulder": 0,
+    "Thickness": 0.5,
+    "LeftEdge": 5.427,
+    "RightEdge": 5.427
+  },
+  "inputs": {
+    "centerline_dxf": {
+      "bytes": 239115,
+      "path_as_given": "26106-road-plan.dxf",
+      "sha256": "22b5530958591ec0d742ee9a5d19e02a47446ff4a5ddb523794aea26efcf973b"
+    },
+    "centerline_source": "/root/workspace/AI-Sculta/testdata/26106-road-plan.dxf",
+    "crossfall_csv": "crossfall-26106.csv",
+    "crossfall_stations": 284,
+    "dem_csv": {
+      "bytes": 65525,
+      "mode": "scattered",
+      "path_as_given": "dem-26106-spot.csv",
+      "points": 1927,
+      "sha256": "8b04c18e8beaf44da0936d290d99503c9ca6df52ede898d690355b8ddae3eaef"
+    },
+    "design_covered_stations": 349,
+    "design_profile_csv": "design-elevations-26106.csv",
+    "road_dem_clearance": {
+      "min_road_minus_dem_m": -3.2823185449797876,
+      "samples": 1490,
+      "samples_road_below_dem": 574,
+      "strategy": "corridor carve in-model: terrain vertices inside corridor lowered to roadZ-0.06 (same surfZ as road slab) and corridor-centroid terrain triangles skipped; road follows design profile where given (negative clearance = design cut below existing ground, legit) — no renderer displacement"
+    }
+  },
+  "centerline_assembly": {
+    "Source": "dxf",
+    "FragmentsTotal": 230,
+    "FragmentsUsed": 1,
+    "FragmentsIgnored": 90,
+    "LayersPresent": [
+      "0",
+      "CL",
+      "CURVE",
+      "DESIGN",
+      "TEXT"
+    ],
+    "StitchTolM": 2.5,
+    "SeedPoints": 913,
+    "Note": "Fragments口徑: FragmentsTotal=230 = all LWPOLYLINE/POLYLINE in DXF (all layers incl. DESIGN duplicates \u0026 station ticks); layer CL fragments=91 (seed main line 913 pts + 90 short station ticks); seed=longest classified fragment; stitch tol 2.5 m; classified candidates used=1 ignored=90 (ticks not endpoint-attached, DESIGN/other layers)"
+  },
+  "chainage_start_m": 1000,
+  "station_spacing_m": 5,
+  "centerline_length_m": 1807.616698352665,
+  "station_count": 363,
+  "segment_lengths_m": {
+    "bridge": 325,
+    "road": 1482.616698352665
+  },
+  "dem_mode": "scattered",
+  "piers": {
+    "abutment_count": 4,
+    "abutment_source": "東富田橋改建 橋台及基樁計算書1100112 via BridgeModeler evidence/r19-real-case/source.md (懸臂式, 總高9.9=底版2.5+台身4.9+背牆2.5×0.4, 趾/踵2.5, 橫長10, 支承距背牆0.45)",
+    "count": 7,
+    "dowel_count": 0,
+    "dwg_pier_count": 7,
+    "dwg_pier_handles": [
+      "0-2-56462",
+      "0-2-56461",
+      "0-2-56463",
+      "0-2-56460",
+      "0-2-56459",
+      "0-3-88068",
+      "0-2-56458",
+      "0-2-56457",
+      "0-2-56456"
+    ],
+    "max_height_m": 5.330191593048127,
+    "skipped_buried": 2,
+    "spacing_m": 25
+  },
+  "bounds_centerline_EPSG_E_N_Zup": {
+    "MinX": 293993.8933,
+    "MinY": 2617383.3901,
+    "MinZ": 0,
+    "MaxX": 295728.2873,
+    "MaxY": 2617815.7786,
+    "MaxZ": 0
+  },
+  "bounds_model_EPSG_E_N_Zup": {
+    "MinX": 293992.23087521916,
+    "MinY": 2617379.0431087753,
+    "MinZ": 105.20633849999999,
+    "MaxX": 295732.0032643458,
+    "MaxY": 2617822.6016,
+    "MaxZ": 120.18462679138324
+  },
+  "bounds_dem": {
+    "MinX": 293993.2753,
+    "MinY": 2617403.0717,
+    "MinZ": 107.588,
+    "MaxX": 295720.4378,
+    "MaxY": 2617822.6016,
+    "MaxZ": 120.575
+  },
+  "layer_mapping": {
+    "configured": {
+      "bridge": [
+        "bridge",
+        "橋墩位置",
+        "lpd-_橋梁河道",
+        "lpd-_*",
+        "既有橋墩、橋台",
+        "big5:bef4bc5ba6ecb86d"
+      ],
+      "culvert": [
+        "94431*",
+        "94432*"
+      ],
+      "road": [
+        "cl"
+      ],
+      "tunnel": [
+        "tunnel"
+      ]
+    },
+    "real_26106_dwg": {
+      "bridge": "橋墩位置 (9 ent), LPD-_橋梁河道 (21 ent), 既有橋墩、橋台 (6 ent) — LibreDWG-verified in 1151116_plan_profile.dwg; matched by unicode name, LPD-_* prefix wildcard on raw Big5/ANSI_950 bytes, or big5:\u003chex\u003e entry",
+      "culvert": "94431箱涵 (1 ent), 94432管涵 (213 ent) mapped to culvert segment type (road surface draped, counted in segment_lengths_m)",
+      "road": "CL (road-plan.dxf main centerline layer); DWG 1151116 equivalent canonical source_layer=中心線",
+      "tunnel": "none in 26106 — TUNNEL retained as optional generic name only; no tunnel layer is claimed in manifest layers[]"
+    }
+  },
+  "meshes": [
+    {
+      "Name": "road",
+      "Vertices": 2980,
+      "Triangles": 5948,
+      "Material": "asphalt"
+    },
+    {
+      "Name": "bridge_deck",
+      "Vertices": 650,
+      "Triangles": 1292,
+      "Material": "concrete"
+    },
+    {
+      "Name": "piers",
+      "Vertices": 56,
+      "Triangles": 84,
+      "Material": "concrete_dark"
+    },
+    {
+      "Name": "abutments",
+      "Vertices": 40,
+      "Triangles": 72,
+      "Material": "concrete"
+    },
+    {
+      "Name": "abutments",
+      "Vertices": 40,
+      "Triangles": 72,
+      "Material": "concrete"
+    },
+    {
+      "Name": "lane_markings",
+      "Vertices": 3630,
+      "Triangles": 2494,
+      "Material": "paint_white"
+    },
+    {
+      "Name": "retaining_wall",
+      "Vertices": 326,
+      "Triangles": 648,
+      "Material": "concrete"
+    },
+    {
+      "Name": "drainage_ditch",
+      "Vertices": 894,
+      "Triangles": 1188,
+      "Material": "concrete_dark"
+    },
+    {
+      "Name": "guardrail",
+      "Vertices": 3580,
+      "Triangles": 7152,
+      "Material": "concrete"
+    },
+    {
+      "Name": "terrain",
+      "Vertices": 2304,
+      "Triangles": 4296,
+      "Material": "terrain"
+    }
+  ],
+  "outputs": [
+    {
+      "bytes": 634964,
+      "file": "26106-existing.glb",
+      "kind": "glb",
+      "sha256": "eb9f1e5206dad041f2227835e83ab77797837dff290c90d794c7f240abb63751"
+    },
+    {
+      "bytes": 908127,
+      "file": "26106-existing.obj",
+      "kind": "obj",
+      "sha256": "24b3617e0ffbc5b97bf31e461a534763e110c888fc3234d73a0abdd14b1fef32"
+    },
+    {
+      "bytes": 591,
+      "file": "26106-existing.mtl",
+      "kind": "mtl",
+      "sha256": "1523a213c7524c54da087c8c4574f3fe081db16e4c2bc3fe5319dd75a73e2666"
+    },
+    {
+      "bytes": 4644,
+      "file": "26106-existing-section.svg",
+      "kind": "section_svg",
+      "sha256": "0c33a66791c00c1472b2b147c16f4fbc4c25f931a70a5f82efad3fa7d473d567"
+    }
+  ],
+  "glb_origin": {
+    "note": "GLB vertices are local to this origin; node translation = (E, Z, -N). OBJ uses world coords in (E, Up, -N) axes.",
+    "origin_easting_m": 294862.11706978246,
+    "origin_northing_m": 2617600.8223543875,
+    "origin_up_m": 105,
+    "source": "origin_up = floor(min model z 105.206) = 105 (TWVD2001, see vertical.geoid_source)"
+  },
+  "known_limitations": [
+    "DXF: ASCII LWPOLYLINE/POLYLINE only; bulge arcs are straightened between vertices; non-UTF-8 (Big5 ANSI_950) layer names match only via ASCII-prefix wildcard (e.g. LPD-_*) or a big5:\u003chex\u003e layer entry — pure-Chinese Big5 names need the hex form.",
+    "Centerline stitching: longest classified fragment is the seed chain; other fragments attach only within 2.5 m of an end. Disconnected fragments are ignored and counted in manifest.",
+    "Road surface: DEM-draped per offset by default; when design_profile_csv+crossfall_csv are given (real CivilCAD 26106_xsection_overlay data), centre grade follows the design profile (20 m parabola stations, linear interp) with real crossfall/superelevation formula. No earthwork balancing in v1.",
+    "Bridge deck = straight grade between segment-end heights (+deck_lift_m); piers are parametric boxes at pier_spacing_m (skipped when buried), or DWG-measured pier solids when bridge_piers.csv is given.",
+    "Wall/cantilever/dowel/guardrail dimensions are job-declared (EngContract example values, DESIGN_NEW) — the 26106 DWG contains no such dimensions (A-road verified); see structures.*.source in manifest.",
+    "Tunnel road = straight grade between portal DEM heights; vault is a semicircular arch tube with portal collars, no lining/ventilation/lighting detail.",
+    "Terrain mesh (if enabled) is a resampled context surface (terrain_grid), not a survey-grade TIN; road-corridor triangles are carved/lowered in-model so the road structure is never buried under coarse terrain facets.",
+    "GLB vertices are origin-local float32 (node translation carries EPSG origin); OBJ carries full-precision world text coords but its Y is Up (-North in Z)."
+  ]
+}

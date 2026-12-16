@@ -1,0 +1,55 @@
+newmtl asphalt
+Kd 0.1600 0.1600 0.1700
+d 1.0000
+illum 2
+
+newmtl concrete
+Kd 0.6200 0.6200 0.6000
+d 1.0000
+illum 2
+
+newmtl concrete_dark
+Kd 0.4500 0.4500 0.4400
+d 1.0000
+illum 2
+
+newmtl concrete
+Kd 0.6200 0.6200 0.6000
+d 1.0000
+illum 2
+
+newmtl concrete
+Kd 0.6200 0.6200 0.6000
+d 1.0000
+illum 2
+
+newmtl paint_white
+Kd 0.9500 0.9500 0.9500
+d 1.0000
+illum 2
+
+newmtl concrete
+Kd 0.6200 0.6200 0.6000
+d 1.0000
+illum 2
+
+newmtl concrete
+Kd 0.6200 0.6200 0.6000
+d 1.0000
+illum 2
+
+newmtl concrete_dark
+Kd 0.4500 0.4500 0.4400
+d 1.0000
+illum 2
+
+newmtl concrete
+Kd 0.6200 0.6200 0.6000
+d 1.0000
+illum 2
+
+newmtl terrain
+Kd 0.3600 0.4800 0.3000
+d 1.0000
+illum 2
+

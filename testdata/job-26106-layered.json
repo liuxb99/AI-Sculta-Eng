@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "name": "26106-model",
+  "centerline_dxf": "26106-layered.dxf",
+  "dem_csv": "dem-26106-spot.csv",
+  "section": {"width": 7.4, "lane": 3.7, "shoulder": 1.0, "thickness": 0.5},
+  "layers": {"road": "ROAD", "bridge": "BRIDGE,橋墩位置,LPD-_橋梁河道,LPD-_*", "tunnel": "TUNNEL"},
+  "crs": {"epsg": 3826, "unit": "m"},
+  "chainage_start_m": 1000,
+  "station_spacing_m": 5,
+  "pier_spacing_m": 25,
+  "deck_lift_m": 0.0,
+  "include_terrain": true,
+  "terrain_grid": 48
+}
