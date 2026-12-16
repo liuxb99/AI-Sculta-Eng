@@ -3,7 +3,7 @@
   "contract_version": "1.1.0",
   "sculta_job_contract_version": 1,
   "generated_by": "AI-Sculta sculta 0.1.0",
-  "generated_at": "2026-12-16T06:19:27Z",
+  "generated_at": "2026-12-16T06:23:59Z",
   "units": {
     "drawing_units": "m",
     "length": "m",
@@ -171,6 +171,8 @@
     295731.1010486233,
     2617822.6016
   ],
+  "condition": "improved",
+  "construction_stage": "stage2",
   "camera": {
     "aspect": [
       16,
@@ -352,10 +354,10 @@
   ],
   "outputs": [
     {
-      "bytes": 412324,
+      "bytes": 412376,
       "file": "26106-model.glb",
       "kind": "glb",
-      "sha256": "8460ec5a4bcb4505e5cb3686b0884ac46c0124ace5b158f4f6b8cb2c69aff4f1"
+      "sha256": "7b40084919d815354cf86c098c1a9d84b41d46a9ad3b9e1353cdf40a3c5d2f20"
     },
     {
       "bytes": 570298,

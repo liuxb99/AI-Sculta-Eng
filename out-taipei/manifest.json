@@ -3,7 +3,7 @@
   "contract_version": "1.1.0",
   "sculta_job_contract_version": 1,
   "generated_by": "AI-Sculta sculta 0.1.0",
-  "generated_at": "2026-12-16T06:19:27Z",
+  "generated_at": "2026-12-16T06:24:00Z",
   "units": {
     "drawing_units": "m",
     "length": "m",
@@ -93,6 +93,8 @@
     307000,
     2770000
   ],
+  "condition": "existing",
+  "construction_stage": "stage1",
   "camera": {
     "aspect": [
       16,
@@ -245,10 +247,10 @@
   ],
   "outputs": [
     {
-      "bytes": 148980,
+      "bytes": 149036,
       "file": "taipei-grid.glb",
       "kind": "glb",
-      "sha256": "ea4f6ccff80ec04954f17989343887bf6ed0adc6fa19ce38bcfa583387304353"
+      "sha256": "514cc772301812848031bbb5c2a201f7dd67b5d453f9965258eb0165c7b68067"
     },
     {
       "bytes": 194304,

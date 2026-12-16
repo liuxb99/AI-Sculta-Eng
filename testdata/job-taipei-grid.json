@@ -224,7 +224,7 @@
  },
  "layers": {
   "road": "CL",
-  "bridge": "BRIDGE,\u6a4b\u58a9\u4f4d\u7f6e,LPD-_\u6a4b\u6881\u6cb3\u9053,LPD-_*",
+  "bridge": "BRIDGE,橋墩位置,LPD-_橋梁河道,LPD-_*",
   "tunnel": "TUNNEL"
  },
  "crs": {
@@ -235,5 +235,7 @@
  "station_spacing_m": 10,
  "pier_spacing_m": 25,
  "include_terrain": true,
- "terrain_grid": 40
+ "terrain_grid": 40,
+ "condition": "existing",
+ "construction_stage": "stage1"
 }
