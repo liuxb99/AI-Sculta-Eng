@@ -190,6 +190,44 @@ python3 tools/preview.py out-cut/26106-cut.obj out-cut/preview.png
 matplotlib 軟體渲染 OBJ（固定 elev/azim、局部座標、z×3 誇大已標示），trimesh 驗證 GLB
 （watertight 封閉 mesh 皆正體積 winding 一致）。PNG 為視覺輔助。
 
+## Rust Sculta consumer 複跑（native binary，不入庫）
+
+Go 產出的 GLB 可由 Rust Sculta（下游 kernel）以原生 `bisect` 做真剖切，spike 報告見
+`docs/RUST-CONSUMER-SPIKE.md`、樣本腳本在 `docs/rust-consumer/`。WASM 版 `load()` 被 sandbox
+禁用外部檔案，**必須用 native binary**。取得方式（官方 release，linux-aarch64-musl）：
+
+```sh
+# 版本 v0.4.7，tarball sha256 = 214a9b47ebfdcca1d7e2f16b012c8f73300663c81f85b783384d12f1ae4e532d
+gh release download v0.4.7 -R wrong-nebula/sculta \
+  -p "sculta-linux-aarch64-musl.tar.gz" -p "sculta-linux-aarch64-musl.sha256"
+sha256sum -c sculta-linux-aarch64-musl.sha256   # 核對 tarball 行
+mkdir -p rust-sculta && tar xzf sculta-linux-aarch64-musl.tar.gz -C rust-sculta
+# rust-sculta/sculta 為 native binary（已 gitignore，勿入庫）；x86_64 機器改選 linux-x86_64-musl 版
+```
+
+複跑 1K+850 剖切（腳本以相對路徑 `parts/*.glb` 載入，須在工作目錄執行）：
+
+```sh
+cp out-improved/26106-improved.glb docs/rust-consumer/*.sculta /tmp/rust-repro/ 2>/dev/null || true
+cd /tmp/rust-repro
+python3 - <<'PY'
+import trimesh, os
+sc = trimesh.load("26106-improved.glb")
+os.makedirs("parts", exist_ok=True)
+for i, p in enumerate(sc.dump(concatenate=False)):
+    name = (p.metadata or {}).get("name") or f"part{i}"
+    p.export(f"parts/{name}.glb")
+PY
+/path/to/AI-Sculta-Eng/rust-sculta/sculta eval --scene --out cut-final.glb \
+  --render cut-final.png --size 1200 --view iso cut-final.sculta   # 全場景上游剖切
+/path/to/AI-Sculta-Eng/rust-sculta/sculta eval --scene --out seg1850.glb \
+  --render seg1850.png --size 1200 --view iso seg1850.sculta       # 1850–1880 段體特寫
+```
+
+注意：整檔一次 `load()` 在 strict 下會因多殼合併被拒，須逐部件載入（上列拆分步驟）；
+開殼件（terrain/標線/溝/蓋面）strict bisect 不受理，特寫/剖切圖以 watertight 件為準、
+開殼件排除並於報告揭露。
+
 ## 已知限制
 
 見 manifest `known_limitations`：bulge 直線化、Big5 純中文層需 hex/前綴形式、拼接容差與最長主鏈、

@@ -1,3 +1,8 @@
 .gocache/
 __pycache__/
 *.pyc
+# Native Rust Sculta binary (download per README, never commit)
+/rust-sculta/
+sculta-linux-*.tar.gz
+sculta-linux-*.sha256
+docs/rust-consumer/parts/
