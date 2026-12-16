@@ -3,7 +3,7 @@
   "contract_version": "1.1.0",
   "sculta_job_contract_version": 1,
   "generated_by": "AI-Sculta sculta 0.1.0",
-  "generated_at": "2026-12-16T06:29:21Z",
+  "generated_at": "2026-12-16T06:36:20Z",
   "units": {
     "drawing_units": "m",
     "length": "m",
@@ -17,7 +17,7 @@
   "vertical": {
     "datum": "TWVD2001",
     "geoid_offset_m": 0,
-    "geoid_source": "Heights treated as TWVD2001 orthometric H. GLB origin_up=108 = floor(min model z 108.241), derived from DEM spot elevations (source CSV datum unstated; TWVD2001 declared ASSUMED per F §12).",
+    "geoid_source": "Heights treated as TWVD2001 orthometric H. GLB origin_up=107 = floor(min model z 107.951), derived from DEM spot elevations (source CSV datum unstated; TWVD2001 declared ASSUMED per F §12).",
     "height_type": "orthometric"
   },
   "frame": {
@@ -25,7 +25,7 @@
     "name": "sculta site local frame (EPSG:3826)",
     "origin_e_m": 294861.88358724746,
     "origin_epsg": 3826,
-    "origin_h_m": 108,
+    "origin_h_m": 107,
     "origin_n_m": 2617599.993908435
   },
   "layers": [
@@ -84,7 +84,7 @@
       "origin": {
         "x": 294861.88358724746,
         "y": 2617599.993908435,
-        "z": 108
+        "z": 107
       },
       "origin_crs": 3826,
       "rotation_euler_deg": [
@@ -101,7 +101,7 @@
       "origin": {
         "x": 294861.88358724746,
         "y": 2617599.993908435,
-        "z": 108
+        "z": 107
       },
       "origin_crs": 3826,
       "rotation_euler_deg": [
@@ -118,7 +118,7 @@
       "origin": {
         "x": 294861.88358724746,
         "y": 2617599.993908435,
-        "z": 108
+        "z": 107
       },
       "origin_crs": 3826,
       "rotation_euler_deg": [
@@ -135,7 +135,7 @@
       "origin": {
         "x": 294861.88358724746,
         "y": 2617599.993908435,
-        "z": 108
+        "z": 107
       },
       "origin_crs": 3826,
       "rotation_euler_deg": [
@@ -152,7 +152,7 @@
       "origin": {
         "x": 294861.88358724746,
         "y": 2617599.993908435,
-        "z": 108
+        "z": 107
       },
       "origin_crs": 3826,
       "rotation_euler_deg": [
@@ -169,7 +169,7 @@
       "origin": {
         "x": 294861.88358724746,
         "y": 2617599.993908435,
-        "z": 108
+        "z": 107
       },
       "origin_crs": 3826,
       "rotation_euler_deg": [
@@ -186,7 +186,7 @@
       "origin": {
         "x": 294861.88358724746,
         "y": 2617599.993908435,
-        "z": 108
+        "z": 107
       },
       "origin_crs": 3826,
       "rotation_euler_deg": [
@@ -217,22 +217,23 @@
       "diameter_mm": 16,
       "embedment_m": 0.3,
       "material": "steel",
-      "source": "AI-EngContract/examples/manifest.example.json declared dims (illustrative); 26106 DWG has NO such dimensions (A-road verified 0 hits for 懸臂/植筋) — DESIGN_NEW, not measured",
+      "source": "AI-EngContract/examples/manifest.example.json declared dims (illustrative); 26106 DWG has NO such dimensions (A-road verified 0 hits for 懸臂/植筋 across 1151116/design_result/1151027/v3/xlsm) — DESIGN_NEW, not measured",
       "spacing_m": 0.2
     },
     "slab_cantilever": {
       "cantilever_width_m": 1.5,
       "from_chainage": 1700,
       "material": "concrete",
-      "source": "AI-EngContract/examples/manifest.example.json declared dims (illustrative); 26106 DWG has NO such dimensions (A-road verified 0 hits for 懸臂/植筋) — DESIGN_NEW, not measured",
+      "source": "AI-EngContract/examples/manifest.example.json declared dims (illustrative); 26106 DWG has NO such dimensions (A-road verified 0 hits for 懸臂/植筋 across 1151116/design_result/1151027/v3/xlsm) — DESIGN_NEW, not measured",
       "thickness_m": 0.25,
       "to_chainage": 2100
     },
     "wall_existing": {
+      "back_slope_m": 2.56,
       "face_offset_m": 6.207,
-      "height_m": 3.2,
+      "height_m": 3.49,
       "material": "concrete",
-      "source": "AI-EngContract/examples/manifest.example.json declared dims (illustrative); 26106 DWG has NO such dimensions (A-road verified 0 hits for 懸臂/植筋) — DESIGN_NEW, not measured",
+      "source": "1151113_橫斷面圖.dwg (same content as 1151027_A5橫斷面圖*.bak, AC1018) 擋土牆圖層剖面實體 handle DC00 實測: 面高3.49 (y136.636-\u003e140.133=3.497)、頂厚0.50 (x44.099-\u003e43.599)、背坡總寬2.56 (至back toe x41.542); C路 LibreDWG + civilcad(acadrust) 雙引擎覆核同值, A第二輪 round-v111-A-r2/structures-measured.json — 實測真值 (VERIFIED)",
       "thickness_m": 0.5
     }
   },
@@ -357,7 +358,7 @@
   "bounds_model_EPSG_E_N_Zup": {
     "MinX": 293992.23087521916,
     "MinY": 2617379.0431087753,
-    "MinZ": 108.24132399999999,
+    "MinZ": 107.951324,
     "MaxX": 295731.53629927576,
     "MaxY": 2617820.944708095,
     "MaxZ": 119.02939475
@@ -447,13 +448,13 @@
       "bytes": 224264,
       "file": "26106-cut.glb",
       "kind": "glb",
-      "sha256": "eaecb71972340d444cf516bd4cde978cdf54f52ff9f6a53dd3f4725ba41f4b51"
+      "sha256": "577adc338071f8140eae60d877b58a142f1a0cb194bac10d608495c7ef4b2518"
     },
     {
       "bytes": 309876,
       "file": "26106-cut.obj",
       "kind": "obj",
-      "sha256": "0c6bcd4c0dc52ca95234edb22a7cd32d196468898dca7dc72658238daf7e0cad"
+      "sha256": "42d32b458e074c2666e5f7b4dbe7a92f8c4e37d311796162bbb27e62aee5abd3"
     },
     {
       "bytes": 349,
@@ -472,15 +473,15 @@
     "note": "GLB vertices are local to this origin; node translation = (E, Z, -N). OBJ uses world coords in (E, Up, -N) axes.",
     "origin_easting_m": 294861.88358724746,
     "origin_northing_m": 2617599.993908435,
-    "origin_up_m": 108,
-    "source": "origin_up = floor(min model z 108.241) = 108 (TWVD2001, see vertical.geoid_source)"
+    "origin_up_m": 107,
+    "source": "origin_up = floor(min model z 107.951) = 107 (TWVD2001, see vertical.geoid_source)"
   },
   "known_limitations": [
     "DXF: ASCII LWPOLYLINE/POLYLINE only; bulge arcs are straightened between vertices; non-UTF-8 (Big5 ANSI_950) layer names match only via ASCII-prefix wildcard (e.g. LPD-_*) or a big5:\u003chex\u003e layer entry — pure-Chinese Big5 names need the hex form.",
     "Centerline stitching: longest classified fragment is the seed chain; other fragments attach only within 2.5 m of an end. Disconnected fragments are ignored and counted in manifest.",
     "Road surface: DEM-draped per offset by default; when design_profile_csv+crossfall_csv are given (real CivilCAD 26106_xsection_overlay data), centre grade follows the design profile (20 m parabola stations, linear interp) with real crossfall/superelevation formula. No earthwork balancing in v1.",
     "Bridge deck = straight grade between segment-end heights (+deck_lift_m); piers are parametric boxes at pier_spacing_m (skipped when buried), or DWG-measured pier solids when bridge_piers.csv is given.",
-    "Wall/cantilever/dowel/guardrail dimensions are job-declared (EngContract example values, DESIGN_NEW) — the 26106 DWG contains no such dimensions (A-road verified); see structures.*.source in manifest.",
+    "Wall dimensions are MEASURED (1151113 DWG handle DC00 section, double-engine verified); cantilever/dowel dims are job-declared DESIGN_NEW (EngContract example values; A-road verified no design dims exist in 1151116/design_result/1151027/v3/xlsm); guardrail height is ASSUMED job-declared. See structures.*.source in manifest.",
     "Tunnel road = straight grade between portal DEM heights; vault is a semicircular arch tube with portal collars, no lining/ventilation/lighting detail.",
     "Terrain mesh (if enabled) is a resampled context surface (terrain_grid), not a survey-grade TIN; road-corridor triangles are carved/lowered in-model so the road structure is never buried under coarse terrain facets.",
     "GLB vertices are origin-local float32 (node translation carries EPSG origin); OBJ carries full-precision world text coords but its Y is Up (-North in Z)."

@@ -214,7 +214,7 @@ func TestFacilitiesStageLogic(t *testing.T) {
 			CRS: CRS{EPSG: 3826, Unit: "m"},
 			Structures: &Structures{
 				SlabCantilever: &SlabCantilever{CantileverWidthM: 1.5, ThicknessM: 0.25, Material: "concrete", Side: "right"},
-				WallExisting:   &WallExisting{HeightM: 3.2, ThicknessM: 0.5, Material: "concrete", Side: "right", FaceOffsetM: 6.207},
+				WallExisting:   &WallExisting{HeightM: 3.49, ThicknessM: 0.5, BackSlopeM: 2.56, Material: "concrete", Side: "right", FaceOffsetM: 6.207},
 				RebarDowel:     &RebarDowel{DiameterMM: 16, SpacingM: 5, EmbedmentM: 0.3, Material: "steel", Side: "right"},
 			},
 			Facilities: &Facilities{

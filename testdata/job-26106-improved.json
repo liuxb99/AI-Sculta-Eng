@@ -48,13 +48,14 @@
  "final_state": true,
  "structures": {
   "wall_existing": {
-   "height_m": 3.2,
+   "height_m": 3.49,
    "thickness_m": 0.5,
    "material": "concrete",
    "side": "right",
    "face_offset_m": 6.207,
    "from_chainage": 1700,
-   "to_chainage": 2100
+   "to_chainage": 2100,
+   "back_slope_m": 2.56
   },
   "slab_cantilever": {
    "cantilever_width_m": 1.5,

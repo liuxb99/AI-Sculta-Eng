@@ -163,7 +163,8 @@ type SlabCantilever struct {
 
 type WallExisting struct {
 	HeightM    float64 `json:"height_m"`
-	ThicknessM float64 `json:"thickness_m"`
+	ThicknessM float64 `json:"thickness_m"` // top thickness (m)
+	BackSlopeM float64 `json:"back_slope_m"` // total base width from face to back toe (m); 0 = rectangular prism
 	Material   string  `json:"material"`
 	Side       string  `json:"side"`
 	FaceOffsetM float64 `json:"face_offset_m"` // |offset| of wall face from centerline
@@ -345,6 +346,9 @@ func loadJob(path string) (*Job, error) {
 		}
 		if w := j.Structures.WallExisting; w != nil && (w.HeightM <= 0 || w.ThicknessM <= 0) {
 			return nil, fmt.Errorf("wall_existing requires height_m>0 and thickness_m>0")
+		}
+		if w := j.Structures.WallExisting; w != nil && w.BackSlopeM > 0 && w.BackSlopeM < w.ThicknessM {
+			return nil, fmt.Errorf("wall_existing back_slope_m must be >= thickness_m")
 		}
 		if r := j.Structures.RebarDowel; r != nil && (r.DiameterMM <= 0 || r.SpacingM <= 0) {
 			return nil, fmt.Errorf("rebar_dowel requires diameter_mm>0 and spacing_m>0")

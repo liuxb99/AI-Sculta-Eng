@@ -92,7 +92,7 @@ python3 /root/workspace/AI-EngContract/tools/verify_contract.py --glb out-real/2
 | 橋墩位置 | 9 段 transverse 線（西 6：abs 1265/1305/1345/1380/1415/1450；東 3：2545/2575/2605） | 1151116 DWG 圖層 `橋墩位置` LibreDWG 抽出，handle 見 `testdata/dwg-piers-1151116.csv`；橋段窗口 1245–1470 / 2525–2625 由墩位 ±20 m 推得 |
 | 橋台（懸臂式） | 總高 9.9（底版 2.5 + 台身 4.9 + 背牆 2.5×0.4）、趾/踵各 2.5、台身底寬 1.6、橫長 10、支承距背牆 0.45 | 東富田橋改建《橋台及基樁計算書1100112》via BridgeModeler `evidence/r19-real-case/source.md`（橋台設計 r34–48） |
 | 懸臂版 | 外挑 1.5 m、厚 0.25、concrete | **DESIGN_NEW**：AI-EngContract `examples/manifest.example.json` 宣告值；DWG 內無此尺寸（A 路實查 0 命中），manifest `structures.*.source` 明示 |
-| 既有擋土牆 | 高 3.2、厚 0.5、concrete、面 offset 6.207（溝外緣） | 同上 EngContract 範例宣告（DESIGN_NEW）；圖層 `94433擋土牆` 23 實體存在但僅平面線位無高/厚 DIMENSION（A 路 handle D585 等平面例） |
+| 既有擋土牆 | **面高 3.49、頂厚 0.50、背坡總寬 2.56**（梯形斷面：前牆面豎直、頂厚 0.5、背坡自頂背斜下至距牆面 2.56 的牆趾）、concrete、面 offset 6.207（溝外緣，job 宣告擺位） | **實測真值**：`1151113_橫斷面圖.dwg`（與 `1151027_A5橫斷面圖*.bak` 同內容，AC1018）`擋土牆` 圖層剖面實體 **handle DC00**（y136.636→140.133 面高 3.497、x44.099→43.599 頂厚 0.500、背趾 x41.542 總寬 2.557）；C 路以 LibreDWG + civilcad(acadrust) 雙引擎覆核同值，A 第二輪 `round-v111-A-r2/structures-measured.json` 同口徑（VERIFIED）。1151116 的 23 實體僅平面線（無斷面） |
 | 植筋 | D16、間距 0.2、埋深 0.3、steel；外露長 = 懸臂寬−0.8（公式宣告） | 同上 EngContract 範例（DESIGN_NEW）；DWG 無植筋圖層/尺寸 |
 | 護欄 | 高 0.81、edge 內縮 0.35、紐澤西型斷面近似 | **ASSUMED** job 宣告（DWG `94438紐澤西護欄` 9 實體僅平面，無型式高 DIMENSION）；待 D/Lead 給標準值 |
 | 鋪面厚度 | slab 0.5（job 宣告）；AC 蓋面 0.05 於最終態 | 0.5 為 job 宣告值；「加鋪 0.05」見 1151113 QC 註記（CANDIDATE） |
@@ -193,6 +193,7 @@ matplotlib 軟體渲染 OBJ（固定 elev/azim、局部座標、z×3 誇大已�
 ## 已知限制
 
 見 manifest `known_limitations`：bulge 直線化、Big5 純中文層需 hex/前綴形式、拼接容差與最長主鏈、
-設計剖面 20 m 樁距線性插值（豎曲線拋物線以逐樁值表示）、橋面直線坡度、橋台/牆/版/植筋/護欄
-尺寸為宣告值（非 DWG 實測，護欄高 ASSUMED 待核）、隧道半圓拱無襯砌細節、terrain 為重採樣 context
+設計剖面 20 m 樁距線性插值（豎曲線拋物線以逐樁值表示）、橋面直線坡度、懸臂版/植筋尺寸為
+DESIGN_NEW 宣告值（A 全域搜尋證實 DWG/xlsm 無設計尺寸，待 A 追查真值後統一替換）、護欄高 ASSUMED 待核、
+隧道半圓拱無襯砌細節、terrain 為重採樣 context
 （路廊已挖除）、GLB 局部 float32 / OBJ 世界座標軸向差異。

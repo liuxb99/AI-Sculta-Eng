@@ -3,7 +3,7 @@
   "contract_version": "1.1.0",
   "sculta_job_contract_version": 1,
   "generated_by": "AI-Sculta sculta 0.1.0",
-  "generated_at": "2026-12-16T06:29:12Z",
+  "generated_at": "2026-12-16T06:36:17Z",
   "units": {
     "drawing_units": "m",
     "length": "m",
@@ -302,22 +302,23 @@
       "diameter_mm": 16,
       "embedment_m": 0.3,
       "material": "steel",
-      "source": "AI-EngContract/examples/manifest.example.json declared dims (illustrative); 26106 DWG has NO such dimensions (A-road verified 0 hits for 懸臂/植筋) — DESIGN_NEW, not measured",
+      "source": "AI-EngContract/examples/manifest.example.json declared dims (illustrative); 26106 DWG has NO such dimensions (A-road verified 0 hits for 懸臂/植筋 across 1151116/design_result/1151027/v3/xlsm) — DESIGN_NEW, not measured",
       "spacing_m": 0.2
     },
     "slab_cantilever": {
       "cantilever_width_m": 1.5,
       "from_chainage": 1700,
       "material": "concrete",
-      "source": "AI-EngContract/examples/manifest.example.json declared dims (illustrative); 26106 DWG has NO such dimensions (A-road verified 0 hits for 懸臂/植筋) — DESIGN_NEW, not measured",
+      "source": "AI-EngContract/examples/manifest.example.json declared dims (illustrative); 26106 DWG has NO such dimensions (A-road verified 0 hits for 懸臂/植筋 across 1151116/design_result/1151027/v3/xlsm) — DESIGN_NEW, not measured",
       "thickness_m": 0.25,
       "to_chainage": 2100
     },
     "wall_existing": {
+      "back_slope_m": 2.56,
       "face_offset_m": 6.207,
-      "height_m": 3.2,
+      "height_m": 3.49,
       "material": "concrete",
-      "source": "AI-EngContract/examples/manifest.example.json declared dims (illustrative); 26106 DWG has NO such dimensions (A-road verified 0 hits for 懸臂/植筋) — DESIGN_NEW, not measured",
+      "source": "1151113_橫斷面圖.dwg (same content as 1151027_A5橫斷面圖*.bak, AC1018) 擋土牆圖層剖面實體 handle DC00 實測: 面高3.49 (y136.636-\u003e140.133=3.497)、頂厚0.50 (x44.099-\u003e43.599)、背坡總寬2.56 (至back toe x41.542); C路 LibreDWG + civilcad(acadrust) 雙引擎覆核同值, A第二輪 round-v111-A-r2/structures-measured.json — 實測真值 (VERIFIED)",
       "thickness_m": 0.5
     }
   },
@@ -568,16 +569,16 @@
   ],
   "outputs": [
     {
-      "bytes": 1311488,
+      "bytes": 1311492,
       "file": "26106-stage2.glb",
       "kind": "glb",
-      "sha256": "91a72987b1ae5eccb9da3e4d13aec21c5221ecb20f7006c7685746263a72f43a"
+      "sha256": "2567fbc359b346323db5579216cdc835934048cc36d7a6ad34e4cc63345cd909"
     },
     {
       "bytes": 1937770,
       "file": "26106-stage2.obj",
       "kind": "obj",
-      "sha256": "bd5589131290a26bdf6941cc8193e236d18c8ac932ffffaa5de8365f10fa4b3e"
+      "sha256": "31d65b7dec9cb13a958b331172132668f7e3d2d309ca417044e15ae5e8e679f4"
     },
     {
       "bytes": 649,
@@ -604,7 +605,7 @@
     "Centerline stitching: longest classified fragment is the seed chain; other fragments attach only within 2.5 m of an end. Disconnected fragments are ignored and counted in manifest.",
     "Road surface: DEM-draped per offset by default; when design_profile_csv+crossfall_csv are given (real CivilCAD 26106_xsection_overlay data), centre grade follows the design profile (20 m parabola stations, linear interp) with real crossfall/superelevation formula. No earthwork balancing in v1.",
     "Bridge deck = straight grade between segment-end heights (+deck_lift_m); piers are parametric boxes at pier_spacing_m (skipped when buried), or DWG-measured pier solids when bridge_piers.csv is given.",
-    "Wall/cantilever/dowel/guardrail dimensions are job-declared (EngContract example values, DESIGN_NEW) — the 26106 DWG contains no such dimensions (A-road verified); see structures.*.source in manifest.",
+    "Wall dimensions are MEASURED (1151113 DWG handle DC00 section, double-engine verified); cantilever/dowel dims are job-declared DESIGN_NEW (EngContract example values; A-road verified no design dims exist in 1151116/design_result/1151027/v3/xlsm); guardrail height is ASSUMED job-declared. See structures.*.source in manifest.",
     "Tunnel road = straight grade between portal DEM heights; vault is a semicircular arch tube with portal collars, no lining/ventilation/lighting detail.",
     "Terrain mesh (if enabled) is a resampled context surface (terrain_grid), not a survey-grade TIN; road-corridor triangles are carved/lowered in-model so the road structure is never buried under coarse terrain facets.",
     "GLB vertices are origin-local float32 (node translation carries EPSG origin); OBJ carries full-precision world text coords but its Y is Up (-North in Z)."

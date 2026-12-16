@@ -554,8 +554,14 @@ func (m *Model) buildFacilities(addMesh func(*Mesh)) {
 			} else {
 				zTop = m.surfZ(i, face)
 			}
-			back := face + side*w.ThicknessM
-			return [][2]float64{{face, zTop}, {back, zTop}, {back, zTop - w.HeightM}, {face, zTop - w.HeightM}}
+			topBack := face + side*w.ThicknessM
+			zBot := zTop - w.HeightM
+			if w.BackSlopeM > 0 {
+				// trapezoidal gravity-wall profile: top thickness, then back
+				// slope out to total base width (measured DC00 section)
+				return [][2]float64{{face, zTop}, {topBack, zTop}, {face + side*w.BackSlopeM, zBot}, {face, zBot}}
+			}
+			return [][2]float64{{face, zTop}, {topBack, zTop}, {topBack, zBot}, {face, zBot}}
 		})
 		mesh.ensureOutward()
 		addMesh(mesh)

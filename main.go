@@ -361,7 +361,9 @@ func engModels(m *Model, origin glbOrigin) []map[string]any {
 	return out
 }
 
-const dimProvenance = "AI-EngContract/examples/manifest.example.json declared dims (illustrative); 26106 DWG has NO such dimensions (A-road verified 0 hits for 懸臂/植筋) — DESIGN_NEW, not measured"
+const dimProvenance = "AI-EngContract/examples/manifest.example.json declared dims (illustrative); 26106 DWG has NO such dimensions (A-road verified 0 hits for 懸臂/植筋 across 1151116/design_result/1151027/v3/xlsm) — DESIGN_NEW, not measured"
+
+const wallMeasuredSource = "1151113_橫斷面圖.dwg (same content as 1151027_A5橫斷面圖*.bak, AC1018) 擋土牆圖層剖面實體 handle DC00 實測: 面高3.49 (y136.636->140.133=3.497)、頂厚0.50 (x44.099->43.599)、背坡總寬2.56 (至back toe x41.542); C路 LibreDWG + civilcad(acadrust) 雙引擎覆核同值, A第二輪 round-v111-A-r2/structures-measured.json — 實測真值 (VERIFIED)"
 
 func engStructures(job *Job, m *Model) map[string]any {
 	if job.Structures == nil {
@@ -388,7 +390,10 @@ func engStructures(job *Job, m *Model) map[string]any {
 		if mat == "" {
 			mat = "concrete"
 		}
-		e := map[string]any{"height_m": w.HeightM, "thickness_m": w.ThicknessM, "material": mat, "source": dimProvenance}
+		e := map[string]any{"height_m": w.HeightM, "thickness_m": w.ThicknessM, "material": mat, "source": wallMeasuredSource}
+		if w.BackSlopeM > 0 {
+			e["back_slope_m"] = w.BackSlopeM
+		}
 		if w.FaceOffsetM > 0 {
 			e["face_offset_m"] = w.FaceOffsetM
 		}
@@ -460,7 +465,7 @@ func limitations() []string {
 		"Centerline stitching: longest classified fragment is the seed chain; other fragments attach only within 2.5 m of an end. Disconnected fragments are ignored and counted in manifest.",
 		"Road surface: DEM-draped per offset by default; when design_profile_csv+crossfall_csv are given (real CivilCAD 26106_xsection_overlay data), centre grade follows the design profile (20 m parabola stations, linear interp) with real crossfall/superelevation formula. No earthwork balancing in v1.",
 		"Bridge deck = straight grade between segment-end heights (+deck_lift_m); piers are parametric boxes at pier_spacing_m (skipped when buried), or DWG-measured pier solids when bridge_piers.csv is given.",
-		"Wall/cantilever/dowel/guardrail dimensions are job-declared (EngContract example values, DESIGN_NEW) — the 26106 DWG contains no such dimensions (A-road verified); see structures.*.source in manifest.",
+		"Wall dimensions are MEASURED (1151113 DWG handle DC00 section, double-engine verified); cantilever/dowel dims are job-declared DESIGN_NEW (EngContract example values; A-road verified no design dims exist in 1151116/design_result/1151027/v3/xlsm); guardrail height is ASSUMED job-declared. See structures.*.source in manifest.",
 		"Tunnel road = straight grade between portal DEM heights; vault is a semicircular arch tube with portal collars, no lining/ventilation/lighting detail.",
 		"Terrain mesh (if enabled) is a resampled context surface (terrain_grid), not a survey-grade TIN; road-corridor triangles are carved/lowered in-model so the road structure is never buried under coarse terrain facets.",
 		"GLB vertices are origin-local float32 (node translation carries EPSG origin); OBJ carries full-precision world text coords but its Y is Up (-North in Z).",
