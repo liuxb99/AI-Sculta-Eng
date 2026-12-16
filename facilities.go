@@ -164,22 +164,15 @@ func (m *Model) buildAbutments(mesh *Mesh, a, b int) {
 			jj := (j + 1) % np
 			mesh.quad(ids[0][j], ids[0][jj], ids[1][jj], ids[1][j])
 		}
+		// End caps by ear-clipping (profile is concave at the toe/front
+		// corner; a centroid fan self-intersects there and exact kernels
+		// such as Rust Sculta reject the shell — found by consumer spike).
 		for e := 0; e < 2; e++ {
-			var co, cz float64
-			for _, p := range prof {
-				co += p[0]
-				cz += p[1]
-			}
-			co /= float64(np)
-			cz /= float64(np)
-			o := []float64{-5, 5}[e]
-			c := mesh.v(cx+ax*co+st.NorX*o, cy+ay*co+st.NorY*o, zBase+cz)
-			for j := 0; j < np; j++ {
-				jj := (j + 1) % np
+			for _, t := range earClipPolygon(prof) {
 				if e == 0 {
-					mesh.Faces = append(mesh.Faces, [3]int32{c, ids[e][jj], ids[e][j]})
+					mesh.Faces = append(mesh.Faces, [3]int32{ids[e][t[0]], ids[e][t[1]], ids[e][t[2]]})
 				} else {
-					mesh.Faces = append(mesh.Faces, [3]int32{c, ids[e][j], ids[e][jj]})
+					mesh.Faces = append(mesh.Faces, [3]int32{ids[e][t[0]], ids[e][t[2]], ids[e][t[1]]})
 				}
 			}
 		}
@@ -187,6 +180,80 @@ func (m *Model) buildAbutments(mesh *Mesh, a, b int) {
 	}
 	place(m.Stations[a], -1)
 	place(m.Stations[b-1], +1)
+}
+
+// earClipPolygon triangulates a simple polygon (no holes) by ear clipping.
+// Returns index triples into poly, CCW in poly coordinates.
+func earClipPolygon(poly [][2]float64) [][3]int {
+	n := len(poly)
+	if n < 3 {
+		return nil
+	}
+	idx := make([]int, n)
+	for i := range idx {
+		idx[i] = i
+	}
+	var area2 float64
+	for i := 0; i < n; i++ {
+		j := (i + 1) % n
+		area2 += poly[i][0]*poly[j][1] - poly[j][0]*poly[i][1]
+	}
+	if area2 < 0 {
+		for l, r := 0, n-1; l < r; l, r = l+1, r-1 {
+			idx[l], idx[r] = idx[r], idx[l]
+		}
+	}
+	cross := func(a, b, c [2]float64) float64 { // (b-a)x(c-a)
+		return (b[0]-a[0])*(c[1]-a[1]) - (b[1]-a[1])*(c[0]-a[0])
+	}
+	inTri := func(p, a, b, c [2]float64) bool {
+		// boundary-inclusive: a vertex lying on an ear edge blocks the ear
+		d1 := cross(a, b, p)
+		d2 := cross(b, c, p)
+		d3 := cross(c, a, p)
+		return d1 >= -1e-9 && d2 >= -1e-9 && d3 >= -1e-9
+	}
+	var tris [][3]int
+	guard := 0
+	for len(idx) > 3 {
+		guard++
+		if guard > 10000 {
+			break
+		}
+		clipped := false
+		for k := 0; k < len(idx); k++ {
+			ip := idx[(k+len(idx)-1)%len(idx)]
+			ic := idx[k]
+			in := idx[(k+1)%len(idx)]
+			a, b, c := poly[ip], poly[ic], poly[in]
+			if cross(a, b, c) <= 1e-12 {
+				continue // reflex or degenerate: not an ear tip
+			}
+			ear := true
+			for _, j := range idx {
+				if j == ip || j == ic || j == in {
+					continue
+				}
+				if inTri(poly[j], a, b, c) {
+					ear = false
+					break
+				}
+			}
+			if ear {
+				tris = append(tris, [3]int{ip, ic, in})
+				idx = append(idx[:k], idx[k+1:]...)
+				clipped = true
+				break
+			}
+		}
+		if !clipped {
+			break
+		}
+	}
+	if len(idx) == 3 {
+		tris = append(tris, [3]int{idx[0], idx[1], idx[2]})
+	}
+	return tris
 }
 
 func (m *Model) buildDWGPiers(piers *Mesh, a, b int) {

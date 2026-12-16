@@ -265,6 +265,28 @@ func TestFacilitiesStageLogic(t *testing.T) {
 	}
 }
 
+func TestEarClipAbutmentProfile(t *testing.T) {
+	prof := [][2]float64{{0, 9.9}, {0.4, 9.9}, {0.4, 7.4}, {2.0, 2.5}, {4.5, 2.5}, {4.5, 0}, {-2.1, 0}, {-2.1, 2.5}, {0, 2.5}}
+	tris := earClipPolygon(prof)
+	if len(tris) != len(prof)-2 {
+		t.Fatalf("earclip tris=%d want %d", len(tris), len(prof)-2)
+	}
+	// total triangle area must equal polygon area (no fan overlap across the concave corner)
+	var area float64
+	for _, tr := range tris {
+		a, b, c := prof[tr[0]], prof[tr[1]], prof[tr[2]]
+		area += math.Abs((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])) / 2
+	}
+	var pa float64
+	for i := 0; i < len(prof); i++ {
+		j := (i + 1) % len(prof)
+		pa += prof[i][0]*prof[j][1] - prof[j][0]*prof[i][1]
+	}
+	if math.Abs(area-math.Abs(pa)/2) > 1e-9 {
+		t.Fatalf("earclip area %v != polygon area %v", area, math.Abs(pa)/2)
+	}
+}
+
 func TestGLBHeader(t *testing.T) {
 	job := &Job{
 		Version: 1, Name: "t",

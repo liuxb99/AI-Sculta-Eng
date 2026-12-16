@@ -3,7 +3,7 @@
   "contract_version": "1.1.0",
   "sculta_job_contract_version": 1,
   "generated_by": "AI-Sculta sculta 0.1.0",
-  "generated_at": "2026-12-16T06:36:11Z",
+  "generated_at": "2026-12-16T07:49:38Z",
   "units": {
     "drawing_units": "m",
     "length": "m",
@@ -464,14 +464,14 @@
     },
     {
       "Name": "abutments",
-      "Vertices": 40,
-      "Triangles": 72,
+      "Vertices": 36,
+      "Triangles": 64,
       "Material": "concrete"
     },
     {
       "Name": "abutments",
-      "Vertices": 40,
-      "Triangles": 72,
+      "Vertices": 36,
+      "Triangles": 64,
       "Material": "concrete"
     },
     {
@@ -507,16 +507,16 @@
   ],
   "outputs": [
     {
-      "bytes": 631748,
+      "bytes": 631364,
       "file": "26106-existing.glb",
       "kind": "glb",
-      "sha256": "38151023b36968c8050fe8e0ee17d45bf27fa7d20dafcd13b6fdfddcdaa63c10"
+      "sha256": "6b1b1543f42290512f31ca4dbce97c09177981711ac529b46c79918faaac3909"
     },
     {
-      "bytes": 902767,
+      "bytes": 902175,
       "file": "26106-existing.obj",
       "kind": "obj",
-      "sha256": "a8bb6e018d1e889d8dc3efd48325083d32a34cdd26fd842316383bafac11ab35"
+      "sha256": "ae89bca798a3ef82bc0ebb8e9ff4d1f710582c6277676013c7c6e481e5d80370"
     },
     {
       "bytes": 591,
