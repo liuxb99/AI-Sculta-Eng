@@ -3,7 +3,7 @@
   "contract_version": "1.1.0",
   "sculta_job_contract_version": 1,
   "generated_by": "AI-Sculta sculta 0.1.0",
-  "generated_at": "2026-12-16T06:19:18Z",
+  "generated_at": "2026-12-16T06:29:06Z",
   "units": {
     "drawing_units": "m",
     "length": "m",
@@ -44,12 +44,14 @@
     },
     {
       "entity_count": 9,
+      "material": "unknown",
       "name": "C-ROAD-BRIDGE",
       "role": "structure",
       "source_layer": "橋墩位置"
     },
     {
       "entity_count": 21,
+      "material": "unknown",
       "name": "C-ROAD-BRIDGE2",
       "role": "structure",
       "source_layer": "LPD-_橋梁河道"
@@ -286,14 +288,6 @@
       "source": "AI-EngContract/examples/manifest.example.json declared dims (illustrative); 26106 DWG has NO such dimensions (A-road verified 0 hits for 懸臂/植筋) — DESIGN_NEW, not measured",
       "spacing_m": 0.2
     },
-    "slab_cantilever": {
-      "cantilever_width_m": 1.5,
-      "from_chainage": 1700,
-      "material": "concrete",
-      "source": "AI-EngContract/examples/manifest.example.json declared dims (illustrative); 26106 DWG has NO such dimensions (A-road verified 0 hits for 懸臂/植筋) — DESIGN_NEW, not measured",
-      "thickness_m": 0.25,
-      "to_chainage": 2100
-    },
     "wall_existing": {
       "face_offset_m": 6.207,
       "height_m": 3.2,
@@ -359,6 +353,20 @@
       "samples": 1490,
       "samples_road_below_dem": 574,
       "strategy": "corridor carve in-model: terrain vertices inside corridor lowered to roadZ-0.06 (same surfZ as road slab) and corridor-centroid terrain triangles skipped; road follows design profile where given (negative clearance = design cut below existing ground, legit) — no renderer displacement"
+    },
+    "road_dem_clearance_edge": {
+      "markings": {
+        "carved_samples": 1490,
+        "frac_below_minus_0_6m": 0,
+        "samples": 0
+      },
+      "method": "F §13 style sampling: road-top quad centroids + marking points vs terrain MESH surface (barycentric); frac denominator includes carved samples (over carved hole = not buried). Target frac(\u003c-0.6m)\u003c0.5%.",
+      "road_top": {
+        "carved_samples": 1188,
+        "frac_below_minus_0_6m": 0,
+        "samples": 0
+      },
+      "widened_corridor_half_m": 9.427
     }
   },
   "centerline_assembly": {
@@ -523,22 +531,22 @@
     {
       "Name": "terrain",
       "Vertices": 2304,
-      "Triangles": 4296,
+      "Triangles": 4028,
       "Material": "terrain"
     }
   ],
   "outputs": [
     {
-      "bytes": 1308128,
+      "bytes": 1304912,
       "file": "26106-stage1.glb",
       "kind": "glb",
-      "sha256": "0809101dcf0c3015a55756c24db2a857f40a1ff649af49f7e2c21d423296178c"
+      "sha256": "63635525b6052c13ccd0edcc70f45a5dd268cb528a150c11b0823ef29d62266d"
     },
     {
-      "bytes": 1934271,
+      "bytes": 1928911,
       "file": "26106-stage1.obj",
       "kind": "obj",
-      "sha256": "8fb5cdfdd8b53ca387605322cb67a0f1a53cba1de910da295ed61e9ab66ee0b7"
+      "sha256": "286a4febb6738cb373742c62fc1d9aa7d9fb80b871e4d9ab912cc0f8251dad30"
     },
     {
       "bytes": 591,

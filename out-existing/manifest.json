@@ -3,7 +3,7 @@
   "contract_version": "1.1.0",
   "sculta_job_contract_version": 1,
   "generated_by": "AI-Sculta sculta 0.1.0",
-  "generated_at": "2026-12-16T06:19:17Z",
+  "generated_at": "2026-12-16T06:28:59Z",
   "units": {
     "drawing_units": "m",
     "length": "m",
@@ -44,12 +44,14 @@
     },
     {
       "entity_count": 9,
+      "material": "unknown",
       "name": "C-ROAD-BRIDGE",
       "role": "structure",
       "source_layer": "橋墩位置"
     },
     {
       "entity_count": 21,
+      "material": "unknown",
       "name": "C-ROAD-BRIDGE2",
       "role": "structure",
       "source_layer": "LPD-_橋梁河道"
@@ -326,6 +328,20 @@
       "samples": 1490,
       "samples_road_below_dem": 574,
       "strategy": "corridor carve in-model: terrain vertices inside corridor lowered to roadZ-0.06 (same surfZ as road slab) and corridor-centroid terrain triangles skipped; road follows design profile where given (negative clearance = design cut below existing ground, legit) — no renderer displacement"
+    },
+    "road_dem_clearance_edge": {
+      "markings": {
+        "carved_samples": 1490,
+        "frac_below_minus_0_6m": 0,
+        "samples": 0
+      },
+      "method": "F §13 style sampling: road-top quad centroids + marking points vs terrain MESH surface (barycentric); frac denominator includes carved samples (over carved hole = not buried). Target frac(\u003c-0.6m)\u003c0.5%.",
+      "road_top": {
+        "carved_samples": 1188,
+        "frac_below_minus_0_6m": 0,
+        "samples": 0
+      },
+      "widened_corridor_half_m": 9.427
     }
   },
   "centerline_assembly": {
@@ -484,22 +500,22 @@
     {
       "Name": "terrain",
       "Vertices": 2304,
-      "Triangles": 4296,
+      "Triangles": 4028,
       "Material": "terrain"
     }
   ],
   "outputs": [
     {
-      "bytes": 634964,
+      "bytes": 631748,
       "file": "26106-existing.glb",
       "kind": "glb",
-      "sha256": "eb9f1e5206dad041f2227835e83ab77797837dff290c90d794c7f240abb63751"
+      "sha256": "5fa755d75bb556fe353b3489f1fb778f3b4de93faecdb2e20614dcc042dc2499"
     },
     {
-      "bytes": 908127,
+      "bytes": 902767,
       "file": "26106-existing.obj",
       "kind": "obj",
-      "sha256": "24b3617e0ffbc5b97bf31e461a534763e110c888fc3234d73a0abdd14b1fef32"
+      "sha256": "b3515c88650a41bd06927fc0a1a21ca2e69c0e0403e15656d555cb8eafcf4522"
     },
     {
       "bytes": 591,

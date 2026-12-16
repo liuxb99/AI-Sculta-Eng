@@ -3,7 +3,7 @@
   "contract_version": "1.1.0",
   "sculta_job_contract_version": 1,
   "generated_by": "AI-Sculta sculta 0.1.0",
-  "generated_at": "2026-12-16T06:19:24Z",
+  "generated_at": "2026-12-16T06:29:19Z",
   "units": {
     "drawing_units": "m",
     "length": "m",
@@ -44,12 +44,14 @@
     },
     {
       "entity_count": 9,
+      "material": "unknown",
       "name": "C-ROAD-BRIDGE",
       "role": "structure",
       "source_layer": "橋墩位置"
     },
     {
       "entity_count": 21,
+      "material": "unknown",
       "name": "C-ROAD-BRIDGE2",
       "role": "structure",
       "source_layer": "LPD-_橋梁河道"
@@ -195,7 +197,7 @@
       "scale": 1
     },
     {
-      "layer": "C-ROAD-SLAB",
+      "layer": "C-ROAD-BRIDGE",
       "material": "concrete",
       "name": "cantilever_slab",
       "origin": {
@@ -212,7 +214,7 @@
       "scale": 1
     },
     {
-      "layer": "C-ROAD-SLAB",
+      "layer": "C-ROAD-PAVE",
       "material": "asphalt",
       "name": "ac_overlay",
       "origin": {
@@ -393,6 +395,20 @@
       "samples": 1490,
       "samples_road_below_dem": 574,
       "strategy": "corridor carve in-model: terrain vertices inside corridor lowered to roadZ-0.06 (same surfZ as road slab) and corridor-centroid terrain triangles skipped; road follows design profile where given (negative clearance = design cut below existing ground, legit) — no renderer displacement"
+    },
+    "road_dem_clearance_edge": {
+      "markings": {
+        "carved_samples": 1490,
+        "frac_below_minus_0_6m": 0,
+        "samples": 0
+      },
+      "method": "F §13 style sampling: road-top quad centroids + marking points vs terrain MESH surface (barycentric); frac denominator includes carved samples (over carved hole = not buried). Target frac(\u003c-0.6m)\u003c0.5%.",
+      "road_top": {
+        "carved_samples": 1188,
+        "frac_below_minus_0_6m": 0,
+        "samples": 0
+      },
+      "widened_corridor_half_m": 9.427
     }
   },
   "centerline_assembly": {
@@ -569,22 +585,22 @@
     {
       "Name": "terrain",
       "Vertices": 2304,
-      "Triangles": 4296,
+      "Triangles": 4028,
       "Material": "terrain"
     }
   ],
   "outputs": [
     {
-      "bytes": 1321200,
+      "bytes": 1317984,
       "file": "26106-improved.glb",
       "kind": "glb",
-      "sha256": "94fbf2877d5021153295312a9835a0709c39093439fd898c3395b587357521bd"
+      "sha256": "e10514833195b1b4f46551b2390f746fbf9f8fc54948be7c0d2fd438bb529d7c"
     },
     {
-      "bytes": 1952119,
+      "bytes": 1946759,
       "file": "26106-improved.obj",
       "kind": "obj",
-      "sha256": "2975c59059d0d15d40d2baf81b40f7efe049e0e08f424789024c3ac4e29d97ba"
+      "sha256": "032c14d106dc27bb970d7a0c84a301316997a686e55810d7764e1d56c193bfdf"
     },
     {
       "bytes": 706,

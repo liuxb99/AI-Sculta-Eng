@@ -3,7 +3,7 @@
   "contract_version": "1.1.0",
   "sculta_job_contract_version": 1,
   "generated_by": "AI-Sculta sculta 0.1.0",
-  "generated_at": "2026-12-16T06:23:59Z",
+  "generated_at": "2026-12-16T06:29:28Z",
   "units": {
     "drawing_units": "m",
     "length": "m",
@@ -44,12 +44,14 @@
     },
     {
       "entity_count": 9,
+      "material": "unknown",
       "name": "C-ROAD-BRIDGE",
       "role": "structure",
       "source_layer": "橋墩位置"
     },
     {
       "entity_count": 21,
+      "material": "unknown",
       "name": "C-ROAD-BRIDGE2",
       "role": "structure",
       "source_layer": "LPD-_橋梁河道"
@@ -108,7 +110,7 @@
       "scale": 1
     },
     {
-      "layer": "C-ROAD-ARCH",
+      "layer": "C-ROAD-SHAP",
       "material": "concrete",
       "name": "tunnel_vault",
       "origin": {
@@ -226,6 +228,20 @@
       "samples": 1155,
       "samples_road_below_dem": 0,
       "strategy": "corridor carve in-model: terrain vertices inside corridor lowered to roadZ-0.06 (same surfZ as road slab) and corridor-centroid terrain triangles skipped; road follows design profile where given (negative clearance = design cut below existing ground, legit) — no renderer displacement"
+    },
+    "road_dem_clearance_edge": {
+      "markings": {
+        "carved_samples": 693,
+        "frac_below_minus_0_6m": 0,
+        "samples": 0
+      },
+      "method": "F §13 style sampling: road-top quad centroids + marking points vs terrain MESH surface (barycentric); frac denominator includes carved samples (over carved hole = not buried). Target frac(\u003c-0.6m)\u003c0.5%.",
+      "road_top": {
+        "carved_samples": 920,
+        "frac_below_minus_0_6m": 0,
+        "samples": 0
+      },
+      "widened_corridor_half_m": 8.7
     }
   },
   "centerline_assembly": {
@@ -348,22 +364,22 @@
     {
       "Name": "terrain",
       "Vertices": 2304,
-      "Triangles": 4300,
+      "Triangles": 4048,
       "Material": "terrain"
     }
   ],
   "outputs": [
     {
-      "bytes": 412376,
+      "bytes": 409352,
       "file": "26106-model.glb",
       "kind": "glb",
-      "sha256": "7b40084919d815354cf86c098c1a9d84b41d46a9ad3b9e1353cdf40a3c5d2f20"
+      "sha256": "3bc188f75a71cdd7e927bb08794972ae30de633b0e1fd0450eb38a32f54c4f6e"
     },
     {
-      "bytes": 570298,
+      "bytes": 566014,
       "file": "26106-model.obj",
       "kind": "obj",
-      "sha256": "6c78a122ddd2aee96444d8f00f0acabe595eb9de4fc86ef832835d9228b0b765"
+      "sha256": "79b27d3998342e4192bf6e5c8170320563fef2862fa6054819c11a56f0bd4ffe"
     },
     {
       "bytes": 351,

@@ -405,6 +405,118 @@ func explodedShift(job *Job, meshName string) (float64, float64) {
 	return 0, 0
 }
 
+// terrainZAt finds z of terrain mesh at (x,y) by barycentric interpolation;
+// found=false when the point lies in a carved corridor hole.
+func terrainZAt(tm *Mesh, x, y float64) (float64, bool) {
+	for _, f := range tm.Faces {
+		a, b, c := tm.Verts[f[0]], tm.Verts[f[1]], tm.Verts[f[2]]
+		if x < math.Min(a[0], math.Min(b[0], c[0])) || x > math.Max(a[0], math.Max(b[0], c[0])) ||
+			y < math.Min(a[1], math.Min(b[1], c[1])) || y > math.Max(a[1], math.Max(b[1], c[1])) {
+			continue
+		}
+		v0x, v0y := b[0]-a[0], b[1]-a[1]
+		v1x, v1y := c[0]-a[0], c[1]-a[1]
+		v2x, v2y := x-a[0], y-a[1]
+		den := v0x*v1y-v1x*v0y
+		if math.Abs(den) < 1e-12 {
+			continue
+		}
+		u := (v2x*v1y - v1x*v2y) / den
+		v := (v0x*v2y - v2x*v0y) / den
+		if u >= -1e-9 && v >= -1e-9 && u+v <= 1+1e-9 {
+			return a[2] + u*(b[2]-a[2]) + v*(c[2]-a[2]), true
+		}
+	}
+	return 0, false
+}
+
+// computeEdgeClearance implements F §13 edge self-check: road-top and marking
+// samples vs the terrain MESH (in-model burial), reporting frac(<-0.6m).
+func (m *Model) computeEdgeClearance() {
+	var tm *Mesh
+	for _, mm := range m.Meshes {
+		if mm.Name == "terrain" {
+			tm = mm
+		}
+	}
+	if tm == nil || len(m.Stations) < 2 {
+		return
+	}
+	m.Stats.EdgeHasData = true
+	m.Stats.EdgeRoadMinDiff = math.Inf(1)
+	m.Stats.EdgeMarkMinDiff = math.Inf(1)
+	edgeL, edgeR := m.edgeOffsets()
+	type agg struct {
+		samples, below, carved int
+		minDiff                float64
+	}
+	roadAgg := agg{minDiff: math.Inf(1)}
+	markAgg := agg{minDiff: math.Inf(1)}
+	probe := func(x, y, roadZ float64, a *agg) {
+		tz, found := terrainZAt(tm, x, y)
+		if !found {
+			a.carved++
+			return
+		}
+		d := roadZ - tz
+		a.samples++
+		if d < a.minDiff {
+			a.minDiff = d
+		}
+		if d < -0.6 {
+			a.below++
+		}
+	}
+	corner := func(i, j int) (float64, float64, float64) {
+		st := m.Stations[i]
+		o := m.Offsets[j]
+		return st.X + st.NorX*o, st.Y + st.NorY*o, m.CrossZ[i][j]
+	}
+	for i := 0; i+1 < len(m.Stations); i++ {
+		if m.Stations[i].Type != SegRoad && m.Stations[i].Type != SegCulvert {
+			continue
+		}
+		for j := 0; j+1 < len(m.Offsets); j++ {
+			x1, y1, z1 := corner(i, j)
+			x2, y2, z2 := corner(i, j+1)
+			x3, y3, z3 := corner(i+1, j)
+			x4, y4, z4 := corner(i+1, j+1)
+			probe((x1+x2+x3+x4)/4, (y1+y2+y3+y4)/4, (z1+z2+z3+z4)/4, &roadAgg)
+		}
+	}
+	markOffs := []float64{edgeL + 0.2, edgeR - 0.2}
+	if m.Job.Section.Lane > 0 {
+		for k := 1; ; k++ {
+			o := edgeL + float64(k)*m.Job.Section.Lane
+			if o >= edgeR-0.01 {
+				break
+			}
+			markOffs = append(markOffs, o)
+		}
+	}
+	for i, st := range m.Stations {
+		if st.Type != SegRoad && st.Type != SegCulvert {
+			continue
+		}
+		for _, o := range markOffs {
+			probe(st.X+st.NorX*o, st.Y+st.NorY*o, m.surfZ(i, o)+0.02, &markAgg)
+		}
+	}
+	// frac denominator includes carved samples (over the carved hole = not buried)
+	if tot := roadAgg.samples + roadAgg.carved; tot > 0 {
+		m.Stats.EdgeRoadSamples = roadAgg.samples
+		m.Stats.EdgeRoadCarved = roadAgg.carved
+		m.Stats.EdgeRoadMinDiff = roadAgg.minDiff
+		m.Stats.EdgeRoadFracBelow06 = float64(roadAgg.below) / float64(tot)
+	}
+	if tot := markAgg.samples + markAgg.carved; tot > 0 {
+		m.Stats.EdgeMarkSamples = markAgg.samples
+		m.Stats.EdgeMarkCarved = markAgg.carved
+		m.Stats.EdgeMarkMinDiff = markAgg.minDiff
+		m.Stats.EdgeMarkFracBelow06 = float64(markAgg.below) / float64(tot)
+	}
+}
+
 func (m *Model) buildFacilities(addMesh func(*Mesh)) {
 	job := m.Job
 	if job.Structures == nil && job.Facilities == nil {

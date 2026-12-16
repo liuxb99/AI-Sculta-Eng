@@ -339,6 +339,16 @@ type Stats struct {
 	HasRoadDemClearance bool
 	RoadBelowDemCount  int
 	RoadDemSamples     int
+	CorrHalfM          float64
+	EdgeHasData        bool
+	EdgeRoadFracBelow06 float64
+	EdgeRoadMinDiff    float64
+	EdgeRoadSamples    int
+	EdgeRoadCarved     int
+	EdgeMarkFracBelow06 float64
+	EdgeMarkMinDiff    float64
+	EdgeMarkSamples    int
+	EdgeMarkCarved     int
 	SegLengths         map[SegType]float64 `json:"-"`
 	MeshSummary        []MeshStat
 	DemOutOfRange      int
@@ -658,6 +668,7 @@ func buildModel(job *Job, chain []ChainPoint, info AssemblyInfo, dem *DEM) (*Mod
 	}
 
 	m.buildMeshes(runs)
+	m.computeEdgeClearance()
 	m.Stats.StationCount = len(m.Stations)
 	m.segLens = map[SegType]float64{}
 	for i := 1; i < len(m.Stations); i++ {
@@ -982,7 +993,8 @@ func (m *Model) buildTerrain() *Mesh {
 	// uses), and triangles whose centroid lies in the corridor are skipped.
 	// This guarantees the road structure is never buried under coarse
 	// terrain facets — in the model itself, not by renderer displacement.
-	corrHalf := math.Max(math.Abs(m.Offsets[0]), math.Abs(m.Offsets[len(m.Offsets)-1])) + 1.0
+	corrHalf := math.Max(math.Abs(m.Offsets[0]), math.Abs(m.Offsets[len(m.Offsets)-1])) + 4.0
+	m.Stats.CorrHalfM = corrHalf
 	nearestOff := func(x, y float64) (int, float64) {
 		bi, bd := 0, math.Inf(1)
 		for i, st := range m.Stations {
@@ -995,29 +1007,31 @@ func (m *Model) buildTerrain() *Mesh {
 	}
 	tm := &Mesh{Name: "terrain", Material: "terrain"}
 	ids := make([][]int32, n)
-	pts := make([][][3]float64, n)
+	offs := make([][]float64, n)
 	for iy := 0; iy < n; iy++ {
 		ids[iy] = make([]int32, n)
-		pts[iy] = make([][3]float64, n)
+		offs[iy] = make([]float64, n)
 		for ix := 0; ix < n; ix++ {
 			x := d.MinX + (d.MaxX-d.MinX)*float64(ix)/float64(n-1)
 			y := d.MinY + (d.MaxY-d.MinY)*float64(iy)/float64(n-1)
 			z, _ := d.Sample(x, y)
-			if bi, off := nearestOff(x, y); math.Abs(off) <= corrHalf {
+			bi, off := nearestOff(x, y)
+			offs[iy][ix] = off
+			if math.Abs(off) <= corrHalf {
 				if rz := m.surfZ(bi, off) - 0.06; rz < z {
 					z = rz
 				}
 			}
-			pts[iy][ix] = [3]float64{x, y, z}
 			ids[iy][ix] = tm.v(x, y, z)
 		}
 	}
 	for iy := 0; iy+1 < n; iy++ {
 		for ix := 0; ix+1 < n; ix++ {
-			cx := (pts[iy][ix][0] + pts[iy+1][ix+1][0]) / 2
-			cy := (pts[iy][ix][1] + pts[iy+1][ix+1][1]) / 2
-			if _, off := nearestOff(cx, cy); math.Abs(off) <= corrHalf-0.5 {
-				continue // carved: road structure occupies the corridor
+			// F §13 widened carve: skip ANY quad touching the widened corridor
+			// (covers pavement edge + markings + shoulder-transition triangles)
+			if math.Abs(offs[iy][ix]) <= corrHalf || math.Abs(offs[iy][ix+1]) <= corrHalf ||
+				math.Abs(offs[iy+1][ix]) <= corrHalf || math.Abs(offs[iy+1][ix+1]) <= corrHalf {
+				continue
 			}
 			tm.quad(ids[iy][ix], ids[iy][ix+1], ids[iy+1][ix+1], ids[iy+1][ix])
 		}

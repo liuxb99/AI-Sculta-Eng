@@ -122,6 +122,13 @@ Big5 hex 以 classic Big5 編碼，三方一致（本表計算值 = AI-EngContra
 | `95116a露天溝、渠` | `393531313661c553a4d1b7bea142b4eb` | 55 | `facilities.drainage_ditch` 宣告（manifest layers 引用） | — |
 | 隧道 / 懸臂版 / 植筋 | —（實測不存在） | 0 | **不宣稱任何圖層**；幾何一律走 `structures.*` 宣告（D L04 紅線） | manifest layers[] 不含此類層名 |
 
+W4 合法化（2026-12-16，D 已修 SPEC §5 並合主線 `0d1b10c4`）：`C-ROAD-PAVE`/`C-ROAD-BRIDGE`/`C-ROAD-BRIDGE2`
+為 Sculta 生成器專用典範層（§5「生成器圖層規則」），使用條件三項本 repo 皆滿足——每層具
+`source_layer` 且存在於 DWG 層表（L05）、`entity_count` 為 DWG 實測計數、role/material 對齊
+（PAVE←AC asphalt，BRIDGE/BRIDGE2 role=structure、material=`unknown` 不猜 RC/鋼）；
+BRIDGE 與 BRIDGE2 語義域不同不合併。模型 mesh 的 layer 欄位亦全用 SPEC §5 合法名
+（PAVE/BRIDGE/RETWALL/FEAT/STRM-STRC/MARK/SHAP/PNTS）。
+
 ## 四模型與剖切
 
 | 產出 | condition/stage | 構造內容差異 |
@@ -132,14 +139,21 @@ Big5 hex 以 classic Big5 編碼，三方一致（本表計算值 = AI-EngContra
 | `out-improved`（改善後） | improved / stage2 + final_state | 版上 AC 蓋面、護欄移至版緣 |
 | `out-cut`（剖切） | improved / stage2 + final_state + exploded | 1K+850–880 窗口：版上抬外移、牆下移、護欄再外移、植筋原位露出（供 E 以 manifest camera 固定視角成圖） |
 
-## 貼地策略與自檢（埋地修正）
+## 貼地策略與自檢（埋地修正，F §13 複驗後加寬）
 
-路面與地形**不共用取樣就必埋**（F 實測 DEM MaxZ 120.575 > 路面 MaxZ 120.185）。
-本版策略（擇一並寫明）：**路廊挖除**——terrain 頂點在路廊內一律壓到 `roadZ−0.06`
-（與路面同一個 `surfZ`），路廊 centroid 三角面直接跳過，全部在模型內完成、無渲染端位移。
-manifest `inputs.road_dem_clearance` 落盤自檢數字（同函數 DEM 逐點比對）：
-設計縱斷面 job：`min(roadZ−demZ)=−3.282 m`（574/1490 樣本路面低於既有 DEM，屬設計挖方/側坡，挖除後不埋）；
-純 DEM 披覆 job（layered/taipei）：`min=0.000`（同函數同值）。橋墩基礎高程取墩位 15×15 m 範圍 DEM 最低點（谷地資料存在，中心 IDW 會抹平）。
+路面與地形**不共用取樣就必埋**（F 實測 DEM MaxZ 120.575 > 路面 MaxZ 120.185；
+§13 三角抽測 frac(<−0.6 m)=11.9%、最深 −2.75 m、標線 3.7%<−0.6 m）。
+本版策略（擇一並寫明）：**路廊挖除加寬**——挖除半寬 = 路面最大邊 + 4.0 m
+（10.854 m 寬 job 為 9.427 m，涵蓋路面外緣＋標線＋路肩銜接三角）；
+terrain 頂點在挖除帶內一律壓到 `roadZ−0.06`（與路面同一個 `surfZ`），
+且**任一角點落入挖除帶的三角面整面跳過**，全部在模型內完成、無渲染端位移。
+manifest 雙自檢落盤：
+- `inputs.road_dem_clearance`（vs DEM 函數）：設計縱斷面 job `min(roadZ−demZ)=−3.282 m`
+  （574/1490 屬設計挖方/側坡）；純披覆 job `min=0.000`。
+- `inputs.road_dem_clearance_edge`（vs terrain mesh，F §13 口徑）：路頂與標線抽樣
+  `frac(<−0.6 m)=0.0%`（out-real：路頂 1188 樣本全數落在挖除孔洞、標線 1490 全數），
+  目標 <0.5% 達標；`samples` 為孔洞外仍有地形三角面的樣本數（本版為 0）。
+橋墩基礎高程取墩位 15×15 m 範圍 DEM 最低點（谷地資料存在，中心 IDW 會抹平）。
 
 ## 模型生成（摘要）
 

@@ -187,6 +187,30 @@ func run(jobPath, outDir string) error {
 	if job.CutWindow != nil {
 		man.Inputs["cut_window"] = map[string]any{"from": job.CutWindow.From, "to": job.CutWindow.To}
 	}
+	if model.Stats.EdgeHasData {
+		roadTop := map[string]any{
+			"frac_below_minus_0_6m": model.Stats.EdgeRoadFracBelow06,
+			"samples":               model.Stats.EdgeRoadSamples,
+			"carved_samples":        model.Stats.EdgeRoadCarved,
+		}
+		if model.Stats.EdgeRoadSamples > 0 {
+			roadTop["min_road_minus_terrain_m"] = model.Stats.EdgeRoadMinDiff
+		}
+		markTop := map[string]any{
+			"frac_below_minus_0_6m": model.Stats.EdgeMarkFracBelow06,
+			"samples":               model.Stats.EdgeMarkSamples,
+			"carved_samples":        model.Stats.EdgeMarkCarved,
+		}
+		if model.Stats.EdgeMarkSamples > 0 {
+			markTop["min_mark_minus_terrain_m"] = model.Stats.EdgeMarkMinDiff
+		}
+		man.Inputs["road_dem_clearance_edge"] = map[string]any{
+			"widened_corridor_half_m": model.Stats.CorrHalfM,
+			"road_top":                roadTop,
+			"markings":                markTop,
+			"method":                  "F §13 style sampling: road-top quad centroids + marking points vs terrain MESH surface (barycentric); frac denominator includes carved samples (over carved hole = not buried). Target frac(<-0.6m)<0.5%.",
+		}
+	}
 	if model.Stats.HasRoadDemClearance {
 		man.Inputs["road_dem_clearance"] = map[string]any{
 			"min_road_minus_dem_m": model.Stats.MinRoadMinusDemM,
@@ -208,7 +232,10 @@ func run(jobPath, outDir string) error {
 		}
 		man.Outputs = append(man.Outputs, map[string]any{"file": filepath.Base(p), "kind": kind, "bytes": sz, "sha256": h})
 	}
-	mb, _ := json.MarshalIndent(man, "", "  ")
+	mb, err := json.MarshalIndent(man, "", "  ")
+	if err != nil {
+		return fmt.Errorf("manifest marshal: %w", err)
+	}
 	manPath := filepath.Join(outDir, "manifest.json")
 	if err := os.WriteFile(manPath, mb, 0o644); err != nil {
 		return err
@@ -263,8 +290,8 @@ func engLayers(job *Job, m *Model) []map[string]any {
 	hasBridge := m.Stats.SegLengths[SegBridge] > 0 || len(m.PierSites) > 0
 	if hasBridge {
 		layers = append(layers,
-			map[string]any{"name": "C-ROAD-BRIDGE", "source_layer": "橋墩位置", "role": "structure", "entity_count": 9},
-			map[string]any{"name": "C-ROAD-BRIDGE2", "source_layer": "LPD-_橋梁河道", "role": "structure", "entity_count": 21},
+			map[string]any{"name": "C-ROAD-BRIDGE", "source_layer": "橋墩位置", "role": "structure", "entity_count": 9, "material": "unknown"},
+			map[string]any{"name": "C-ROAD-BRIDGE2", "source_layer": "LPD-_橋梁河道", "role": "structure", "entity_count": 21, "material": "unknown"},
 		)
 	}
 	if m.Stats.SegLengths[SegCulvert] > 0 {
@@ -303,8 +330,10 @@ func engModels(m *Model, origin glbOrigin) []map[string]any {
 			return "C-ROAD-BRIDGE"
 		case "retaining_wall":
 			return "C-ROAD-RETWALL"
-		case "cantilever_slab", "ac_overlay":
-			return "C-ROAD-SLAB"
+		case "cantilever_slab":
+			return "C-ROAD-BRIDGE"
+		case "ac_overlay":
+			return "C-ROAD-PAVE"
 		case "rebar_dowel":
 			return "C-ROAD-FEAT"
 		case "drainage_ditch":
@@ -312,7 +341,7 @@ func engModels(m *Model, origin glbOrigin) []map[string]any {
 		case "guardrail":
 			return "C-ROAD-FEAT"
 		case "tunnel_vault":
-			return "C-ROAD-ARCH"
+			return "C-ROAD-SHAP"
 		case "terrain":
 			return "C-TOPO-PNTS"
 		case "lane_markings":
@@ -339,7 +368,10 @@ func engStructures(job *Job, m *Model) map[string]any {
 		return nil
 	}
 	out := map[string]any{}
-	if s := job.Structures.SlabCantilever; s != nil {
+	// F §13-2: declaration must match built mesh — stage1 has no slab mesh,
+	// so stage1 manifest omits slab_cantilever even though the job declares
+	// the future slab dims (used internally for dowel protrusion formula).
+	if s := job.Structures.SlabCantilever; s != nil && m.slabPresent() {
 		mat := s.Material
 		if mat == "" {
 			mat = "concrete"

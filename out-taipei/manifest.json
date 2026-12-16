@@ -3,7 +3,7 @@
   "contract_version": "1.1.0",
   "sculta_job_contract_version": 1,
   "generated_by": "AI-Sculta sculta 0.1.0",
-  "generated_at": "2026-12-16T06:24:00Z",
+  "generated_at": "2026-12-16T06:29:29Z",
   "units": {
     "drawing_units": "m",
     "length": "m",
@@ -143,6 +143,20 @@
       "samples": 525,
       "samples_road_below_dem": 0,
       "strategy": "corridor carve in-model: terrain vertices inside corridor lowered to roadZ-0.06 (same surfZ as road slab) and corridor-centroid terrain triangles skipped; road follows design profile where given (negative clearance = design cut below existing ground, legit) — no renderer displacement"
+    },
+    "road_dem_clearance_edge": {
+      "markings": {
+        "carved_samples": 315,
+        "frac_below_minus_0_6m": 0,
+        "samples": 0
+      },
+      "method": "F §13 style sampling: road-top quad centroids + marking points vs terrain MESH surface (barycentric); frac denominator includes carved samples (over carved hole = not buried). Target frac(\u003c-0.6m)\u003c0.5%.",
+      "road_top": {
+        "carved_samples": 416,
+        "frac_below_minus_0_6m": 0,
+        "samples": 0
+      },
+      "widened_corridor_half_m": 8.7
     }
   },
   "centerline_assembly": {
@@ -241,22 +255,22 @@
     {
       "Name": "terrain",
       "Vertices": 1600,
-      "Triangles": 3008,
+      "Triangles": 2880,
       "Material": "terrain"
     }
   ],
   "outputs": [
     {
-      "bytes": 149036,
+      "bytes": 147500,
       "file": "taipei-grid.glb",
       "kind": "glb",
-      "sha256": "514cc772301812848031bbb5c2a201f7dd67b5d453f9965258eb0165c7b68067"
+      "sha256": "20d4393b42c6f43129bcb64a5f8cb7657f195b5e3b5bd47e525166680696b4dc"
     },
     {
-      "bytes": 194304,
+      "bytes": 192128,
       "file": "taipei-grid.obj",
       "kind": "obj",
-      "sha256": "1f7e7b5b83102793a1ec32f9aa26809d0106076676f998be26c1e0745a6151a7"
+      "sha256": "5a3780fe8e53c9989fffea533a711689b3d2a7b73f176e820d4f84fe0e117bcf"
     },
     {
       "bytes": 175,

@@ -3,7 +3,7 @@
   "contract_version": "1.1.0",
   "sculta_job_contract_version": 1,
   "generated_by": "AI-Sculta sculta 0.1.0",
-  "generated_at": "2026-12-16T06:19:15Z",
+  "generated_at": "2026-12-16T06:28:53Z",
   "units": {
     "drawing_units": "m",
     "length": "m",
@@ -44,12 +44,14 @@
     },
     {
       "entity_count": 9,
+      "material": "unknown",
       "name": "C-ROAD-BRIDGE",
       "role": "structure",
       "source_layer": "橋墩位置"
     },
     {
       "entity_count": 21,
+      "material": "unknown",
       "name": "C-ROAD-BRIDGE2",
       "role": "structure",
       "source_layer": "LPD-_橋梁河道"
@@ -247,6 +249,20 @@
       "samples": 1490,
       "samples_road_below_dem": 574,
       "strategy": "corridor carve in-model: terrain vertices inside corridor lowered to roadZ-0.06 (same surfZ as road slab) and corridor-centroid terrain triangles skipped; road follows design profile where given (negative clearance = design cut below existing ground, legit) — no renderer displacement"
+    },
+    "road_dem_clearance_edge": {
+      "markings": {
+        "carved_samples": 1490,
+        "frac_below_minus_0_6m": 0,
+        "samples": 0
+      },
+      "method": "F §13 style sampling: road-top quad centroids + marking points vs terrain MESH surface (barycentric); frac denominator includes carved samples (over carved hole = not buried). Target frac(\u003c-0.6m)\u003c0.5%.",
+      "road_top": {
+        "carved_samples": 1188,
+        "frac_below_minus_0_6m": 0,
+        "samples": 0
+      },
+      "widened_corridor_half_m": 9.427
     }
   },
   "centerline_assembly": {
@@ -387,22 +403,22 @@
     {
       "Name": "terrain",
       "Vertices": 2304,
-      "Triangles": 4296,
+      "Triangles": 4028,
       "Material": "terrain"
     }
   ],
   "outputs": [
     {
-      "bytes": 409820,
+      "bytes": 406604,
       "file": "26106-real.glb",
       "kind": "glb",
-      "sha256": "11eb119f5e6e4e28f048fc872baa8fc96bceefa857ea1205a1c065c9b48dba01"
+      "sha256": "eb9f0e8c6b066399ba511d76493f148f4c00ccc196af20feb417e3d8d694aca6"
     },
     {
-      "bytes": 565972,
+      "bytes": 561416,
       "file": "26106-real.obj",
       "kind": "obj",
-      "sha256": "8fdf57867c15070742b74bfceb738bfb567eb8c7893f34f05492cd2ac5dfe9d9"
+      "sha256": "333866cc2e9ad56a0f1b599f0c71f9b6b5d8e70799b62f6a624c6784c0517078"
     },
     {
       "bytes": 412,

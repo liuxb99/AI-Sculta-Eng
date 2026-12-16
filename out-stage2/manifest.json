@@ -3,7 +3,7 @@
   "contract_version": "1.1.0",
   "sculta_job_contract_version": 1,
   "generated_by": "AI-Sculta sculta 0.1.0",
-  "generated_at": "2026-12-16T06:19:21Z",
+  "generated_at": "2026-12-16T06:29:12Z",
   "units": {
     "drawing_units": "m",
     "length": "m",
@@ -44,12 +44,14 @@
     },
     {
       "entity_count": 9,
+      "material": "unknown",
       "name": "C-ROAD-BRIDGE",
       "role": "structure",
       "source_layer": "橋墩位置"
     },
     {
       "entity_count": 21,
+      "material": "unknown",
       "name": "C-ROAD-BRIDGE2",
       "role": "structure",
       "source_layer": "LPD-_橋梁河道"
@@ -195,7 +197,7 @@
       "scale": 1
     },
     {
-      "layer": "C-ROAD-SLAB",
+      "layer": "C-ROAD-BRIDGE",
       "material": "concrete",
       "name": "cantilever_slab",
       "origin": {
@@ -376,6 +378,20 @@
       "samples": 1490,
       "samples_road_below_dem": 574,
       "strategy": "corridor carve in-model: terrain vertices inside corridor lowered to roadZ-0.06 (same surfZ as road slab) and corridor-centroid terrain triangles skipped; road follows design profile where given (negative clearance = design cut below existing ground, legit) — no renderer displacement"
+    },
+    "road_dem_clearance_edge": {
+      "markings": {
+        "carved_samples": 1490,
+        "frac_below_minus_0_6m": 0,
+        "samples": 0
+      },
+      "method": "F §13 style sampling: road-top quad centroids + marking points vs terrain MESH surface (barycentric); frac denominator includes carved samples (over carved hole = not buried). Target frac(\u003c-0.6m)\u003c0.5%.",
+      "road_top": {
+        "carved_samples": 1188,
+        "frac_below_minus_0_6m": 0,
+        "samples": 0
+      },
+      "widened_corridor_half_m": 9.427
     }
   },
   "centerline_assembly": {
@@ -546,22 +562,22 @@
     {
       "Name": "terrain",
       "Vertices": 2304,
-      "Triangles": 4296,
+      "Triangles": 4028,
       "Material": "terrain"
     }
   ],
   "outputs": [
     {
-      "bytes": 1314704,
+      "bytes": 1311488,
       "file": "26106-stage2.glb",
       "kind": "glb",
-      "sha256": "0e899be0f808d760828c7419c3d97dbcb70e908856094c1ec11c8bf399cb7296"
+      "sha256": "91a72987b1ae5eccb9da3e4d13aec21c5221ecb20f7006c7685746263a72f43a"
     },
     {
-      "bytes": 1943130,
+      "bytes": 1937770,
       "file": "26106-stage2.obj",
       "kind": "obj",
-      "sha256": "4d654ce0454d510641ef9e6670269d1984b2cec9048f052b4388a50aea106ff5"
+      "sha256": "bd5589131290a26bdf6941cc8193e236d18c8ac932ffffaa5de8365f10fa4b3e"
     },
     {
       "bytes": 649,
