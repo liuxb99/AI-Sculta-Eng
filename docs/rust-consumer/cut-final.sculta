@@ -1,0 +1,8 @@
+road = load("parts/road.glb") | bisect(normal=(0.989886,-0.141868,0), offset=-79523.514)
+bridge_deck = load("parts/bridge_deck.glb") | bisect(normal=(0.989886,-0.141868,0), offset=-79523.514)
+piers = load("parts/piers.glb") | bisect(normal=(0.989886,-0.141868,0), offset=-79523.514)
+abutments = load("parts/abutments.glb") | bisect(normal=(0.989886,-0.141868,0), offset=-79523.514)
+cantilever_slab = load("parts/cantilever_slab.glb") | bisect(normal=(0.989886,-0.141868,0), offset=-79523.514)
+retaining_wall = load("parts/retaining_wall.glb") | bisect(normal=(0.989886,-0.141868,0), offset=-79523.514)
+guardrail = load("parts/guardrail.glb") | bisect(normal=(0.989886,-0.141868,0), offset=-79523.514)
+rebar_dowel = load("parts/rebar_dowel.glb") | bisect(normal=(0.989886,-0.141868,0), offset=-79523.514)

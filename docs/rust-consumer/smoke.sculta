@@ -1,0 +1,2 @@
+flange = box(4, 2, 0.4) | cut(cyl(0.5, 1))
+section(flange, 0.0)
